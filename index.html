@@ -1,0 +1,2457 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTONOMIQ | AI Business Platform</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:22px 7%;border-bottom:1px solid #263047;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#60a5fa}
+.status{color:#86efac;font-size:12px}
+main{max-width:1100px;margin:40px auto;padding:0 22px}
+.app-layout{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:25px;
+  max-width:1400px;
+  margin:35px auto;
+  padding:0 22px;
+}
+.sidebar{
+  background:#151e32;
+  border:1px solid #293650;
+  border-radius:12px;
+  padding:20px 12px;
+  min-height:600px;
+}
+.sidebar h3{
+  color:#60a5fa;
+  font-size:13px;
+  letter-spacing:2px;
+  padding:0 12px;
+  margin-bottom:25px;
+}
+.nav-button{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  color:#94a3b8;
+  margin:5px 0;
+  padding:13px;
+}
+.nav-button:hover,.nav-button.active{
+  background:#263650;
+  color:white;
+}
+.app-content{min-width:0}
+@media(max-width:750px){
+  .app-layout{grid-template-columns:1fr}
+  .sidebar{min-height:auto}
+} 
+h1{font-size:32px;margin-bottom:8px}
+.sub{color:#94a3b8}
+.card{background:#151e32;border:1px solid #293650;border-radius:12px;padding:22px;margin-top:22px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #34425e;background:#10192b;color:white;border-radius:7px;margin:6px 0}
+textarea{min-height:90px}
+button{background:#3b82f6;color:white;border:0;padding:13px 20px;border-radius:7px;cursor:pointer;font-weight:bold;margin:6px 4px 6px 0}
+button:hover{background:#2563eb}
+.secondary{background:#475569}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form button,form textarea{grid-column:1/-1}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
+.number{font-size:30px;font-weight:bold;margin-top:10px}
+small{color:#94a3b8}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #293650;font-size:13px}
+th{color:#94a3b8}
+.message{color:#93c5fd;white-space:pre-wrap;margin-top:12px}
+.hidden{display:none}
+footer{text-align:center;padding:35px;color:#64748b;font-size:12px}
+@media(max-width:650px){form,.stats{grid-template-columns:1fr}form button,form textarea{grid-column:1}main{margin:25px auto}h1{font-size:27px}}
+.analytics-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 35px;
+  align-items: center;
+  gap: 12px;
+}
+
+.chart-label {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.chart-track {
+  height: 12px;
+  background: #26344f;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chart-fill {
+  height: 100%;
+  background: #648cff;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.chart-value {
+  font-size: 13px;
+  font-weight: bold;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .chart-row {
+    grid-template-columns: 100px 1fr 25px;
+    gap: 8px;
+  }
+}
+
+/* AUTONOMIQ responsive improvements */
+
+.app-layout,
+.app-content {
+  min-width: 0;
+}
+
+.sidebar {
+  min-width: 0;
+}
+
+table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.stats {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav-button {
+    flex: 1 1 130px;
+  }
+
+  .app-content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    width: 94%;
+    margin: 20px auto;
+  }
+
+  .card {
+    padding: 15px;
+    margin-top: 15px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .number {
+    font-size: 26px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  form button,
+  form textarea {
+    grid-column: 1;
+  }
+
+  button {
+    max-width: 100%;
+  }
+
+  th,
+  td {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+.request-highlight{outline:2px solid #60a5fa;outline-offset:-2px;background:#1d2b45}
+
+
+/* Mobile navigation: keep the app modules in one compact, scrollable row. */
+@media (max-width: 600px) {
+  .sidebar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .sidebar .nav-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 40px;
+    margin: 0;
+    padding: 10px 13px;
+    white-space: nowrap;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AUTO<span>NOMIQ</span></div>
+ <div class="status">● AUTONOMIQ TEST</div>
+</header>
+
+<main>
+ <h1 data-i18n="dashboardTitle">Business Dashboard</h1>
+ <p class="sub" data-i18n="dashboardSubtitle">Your intelligent business management platform.</p>
+
+ <section id="authSection" class="card">
+  <h2 data-i18n="authTitle">Access your account</h2>
+  <form id="authForm">
+   <input id="email" type="email" placeholder="Email address" data-i18n-placeholder="emailAddressPlaceholder" required>
+   <input id="password" type="password" placeholder="Password" data-i18n-placeholder="passwordPlaceholder" required minlength="6">
+   <button type="submit" data-i18n="logIn">Log in</button>
+   <button type="button" class="secondary" id="signupButton" data-i18n="createAccount">Create account</button>
+   <button type="button" class="secondary" id="resetPasswordButton" data-i18n="resetPassword">Forgot your password?</button>
+  </form>
+  <p id="authMessage" class="message"></p>
+ </section>
+
+
+ <section id="passwordRecoverySection" class="card hidden">
+  <h2 data-i18n="newPasswordTitle">Set a new password</h2>
+  <form id="passwordRecoveryForm">
+   <input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="New password" data-i18n-placeholder="newPasswordLabel" required>
+   <input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Confirm new password" data-i18n-placeholder="confirmNewPasswordLabel" required>
+   <button type="submit" data-i18n="updatePassword">Update password</button>
+  </form>
+  <p id="passwordRecoveryMessage" class="message" aria-live="polite"></p>
+ </section>
+
+ <section id="companySection" class="card hidden">
+  <h2 data-i18n="companyProfileTitle">Create your company profile</h2>
+  <form id="companyForm">
+   <input id="companyName" placeholder="Company name" data-i18n-placeholder="companyNamePlaceholder" required>
+   <button type="submit" data-i18n="createCompany">Create company</button>
+  </form>
+  <p id="companyMessage" class="message"></p>
+ </section>
+
+ <section id="dashboard" class="hidden">
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <h3>AUTONOMIQ</h3>
+
+      <button class="nav-button active" data-view="dashboardView" data-i18n="navDashboard">Dashboard</button>
+      <button class="nav-button" data-view="customersView" data-i18n="navCustomers">Customers</button>
+      <button class="nav-button" data-view="requestsView" data-i18n="navRequests">Requests</button>
+      <button class="nav-button" data-view="aiManagerView" data-i18n="navAiManager">AI Manager</button>
+      <button class="nav-button" data-view="automationsView" data-i18n="navAutomations">Automations</button>
+      <button class="nav-button" data-view="calendarView" data-i18n="navCalendar">Calendar</button>
+      <button class="nav-button" data-view="analyticsView" data-i18n="navAnalytics">Analytics</button>
+      <button class="nav-button" data-view="settingsView" data-i18n="navSettings">Settings</button>
+    </aside>
+
+    <div class="app-content">
+      <div class="card">
+   <div id="companyLabel"></div>
+   <button id="logoutButton" class="secondary" data-i18n="logOut">Log out</button>
+  </div>
+ <div id="dashboardView" class="view-section">
+  <div class="stats">
+    
+<div class="card">
+  <small data-i18n="totalRequests">Total requests</small>
+  <div class="number" id="total">0</div>
+</div>
+
+<div class="card">
+  <small data-i18n="pendingRequests">Pending requests</small>
+  <div class="number" id="pending">0</div>
+</div>
+
+<div class="card">
+  <small data-i18n="inProgress">In progress</small>
+  <div class="number" id="inProgress">0</div>
+</div>
+
+<div class="card">
+  <small data-i18n="completed">Completed</small>
+  <div class="number" id="completed">0</div>
+</div>
+
+<div class="card">
+  <small data-i18n="notAnalyzed">Not analyzed</small>
+  <div class="number" id="notAnalyzed">0</div>
+</div>
+</div>
+
+
+<section class="card">
+  <h2 data-i18n="notificationsTitle">Notifications</h2>
+  <p class="sub" data-i18n="importantUpdates">Important updates about your business.</p>
+
+  <div class="stats">
+    <div class="card">
+      <small data-i18n="overdueFollowUps">Follow-ups overdue</small>
+      <div class="number" id="notificationFollowUps">0</div>
+    </div>
+
+    <div class="card">
+      <small data-i18n="waitingForCustomer">Waiting for customer</small>
+      <div class="number" id="notificationCustomers">0</div>
+    </div>
+
+    <div class="card">
+      <small data-i18n="upcomingAppointments">Upcoming appointments</small>
+      <div class="number" id="notificationAppointments">0</div>
+    </div>
+  </div>
+
+  <div id="notificationList" data-i18n="loadingNotifications">
+    Loading notifications...
+  </div>
+
+  <h3 data-i18n="upcomingAppointments">Upcoming appointments</h3>
+  <p class="sub" data-i18n="nextCustomerVisits">Your next scheduled customer visits.</p>
+  <div id="dashboardAppointments" data-i18n="loadingUpcomingAppointments">
+    Loading upcoming appointments...
+  </div>
+</section>
+
+
+  <section class="card">
+   <h2 data-i18n="newCustomerRequest">New customer request</h2>
+
+   <form id="leadForm">
+    <input id="customerName" placeholder="Customer name" data-i18n-placeholder="customerNamePlaceholder" required>
+    <input id="customerEmail" type="email" placeholder="Customer email" data-i18n-placeholder="customerEmailPlaceholder">
+    <select id="service" required>
+     <option value="" data-i18n="selectService">Select a service</option>
+     <option data-i18n="serviceCleaning">Cleaning</option>
+     <option data-i18n="serviceHomeRenovation">Home renovation</option>
+     <option data-i18n="serviceMaintenance">Maintenance</option>
+     <option data-i18n="servicePlumbing">Plumbing</option>
+     <option data-i18n="serviceElectrical">Electrical work</option>
+     <option data-i18n="serviceAirConditioning">Air conditioning</option>
+     <option data-i18n="serviceOther">Other</option>
+    </select>
+    <input id="phone" placeholder="Phone (optional)" data-i18n-placeholder="phoneOptionalPlaceholder">
+    <textarea id="details" placeholder="Describe the requested service" data-i18n-placeholder="serviceDescriptionPlaceholder" required minlength="10" maxlength="6000"></textarea>
+    <button type="submit" data-i18n="registerRequest">Register request</button>
+   </form>
+   <p id="leadMessage" class="message"></p>
+    </section>
+
+  </div>
+
+  <section id="aiManagerView" class="view-section hidden">
+    <div class="card">
+      <h2 data-i18n="aiManagerTitle">AI Manager</h2>
+      <p class="sub" data-i18n="aiManagerSubtitle">A practical overview of requests that may need attention. Recommendations are decision-support signals; review each request before acting.</p>
+      <div class="stats">
+        <div class="card"><small data-i18n="highPriorityRequests">High-priority requests</small><div class="number" id="aiHighPriorityCount">0</div></div>
+        <div class="card"><small data-i18n="overdueFollowUps">Follow-ups overdue (48h+)</small><div class="number" id="aiOverdueCount">0</div></div>
+        <div class="card"><small data-i18n="notAnalyzed">Not analyzed</small><div class="number" id="aiUnanalyzedCount">0</div></div>
+        <div class="card"><small data-i18n="openRequests">Open requests</small><div class="number" id="aiOpenCount">0</div></div>
+      </div>
+      <div class="card"><h3 data-i18n="priorityAttention">Priority attention</h3><p class="sub" data-i18n="priorityAttentionHelp">Requests marked high priority by the AI. Check the original details before deciding what to do.</p><div id="aiPriorityList" class="sub" data-i18n="loading">Loading...</div></div>
+      <div class="card"><h3 data-i18n="followUpRecommendations">Follow-up recommendations</h3><p class="sub" data-i18n="followUpRecommendationsHelp">Pending requests older than 48 hours.</p><div id="aiFollowUpList" class="sub" data-i18n="loading">Loading...</div></div>
+      <div class="card"><h3 data-i18n="requestsToReview">Requests to review</h3><p class="sub" data-i18n="requestsToReviewHelp">Open requests are possible commercial opportunities, not confirmed leads or sales.</p><div id="aiOpportunityList" class="sub" data-i18n="loading">Loading...</div></div>
+      <p id="aiManagerMessage" class="message" aria-live="polite"></p>
+      <button id="refreshAiManager" type="button" data-i18n="refreshInsights">Refresh insights</button>
+    </div>
+  </section>
+
+  <section id="requestsView" class="view-section hidden">
+  <div class="card">
+    <h2 data-i18n="customerEnquiries">Customer enquiries</h2>
+    <div class="card">
+  <h3 data-i18n="searchFilterRequests">Search and filter requests</h3>
+
+  <input
+    id="requestSearch"
+    type="search"
+    placeholder="Search customer or request..." data-i18n-placeholder="requestSearchPlaceholder"
+    style="width:100%; margin-bottom:12px;"
+  >
+
+  <div class="stats">
+    <select id="requestStatusFilter">
+      <option value="" data-i18n="allStatuses">All statuses</option>
+      <option value="pending" data-i18n="pending">Pending</option>
+      <option value="in_progress" data-i18n="inProgress">In progress</option>
+      <option value="completed" data-i18n="completed">Completed</option>
+      <option value="cancelled" data-i18n="cancelled">Cancelled</option>
+    </select>
+
+    <select id="requestPriorityFilter">
+      <option value="" data-i18n="allPriorities">All priorities</option>
+      <option value="high" data-i18n="high">High</option>
+      <option value="medium" data-i18n="medium">Medium</option>
+      <option value="low" data-i18n="low">Low</option>
+    </select>
+
+    <select id="requestServiceFilter">
+      <option value="" data-i18n="allServices">All services</option>
+      <option value="Plumbing" data-i18n="servicePlumbingFilter">Plumbing</option>
+      <option value="Electrical" data-i18n="serviceElectricalFilter">Electrical</option>
+      <option value="Cleaning" data-i18n="serviceCleaningFilter">Cleaning</option>
+      <option value="Air conditioning and heating" data-i18n="serviceAirConditioningFilter">Air conditioning and heating</option>
+      <option value="Renovations" data-i18n="serviceRenovationsFilter">Renovations</option>
+      <option value="Maintenance" data-i18n="serviceMaintenanceFilter">Maintenance</option>
+    </select>
+  </div>
+</div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="customer">Customer</th>
+            <th data-i18n="service">Service</th>
+            <th data-i18n="status">Status</th>
+            <th data-i18n="priority">Priority</th>
+            <th data-i18n="aiSummary">AI Summary</th>
+            <th data-i18n="suggestedReply">Suggested Reply</th>
+            <th data-i18n="action">Action</th>
+          </tr>
+        </thead>
+        <tbody id="leads">
+          <tr><td colspan="7" data-i18n="loading">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+      <section id="automationsView" class="view-section hidden">
+  <div class="card">
+    <h2 data-i18n="automationsTitle">Automations</h2>
+    <p class="sub"><span data-i18n="automationsSubtitle">Automate and monitor your business workflows.</span></p>
+
+    <div class="card">
+      <h3 data-i18n="pendingFollowUp">Pending request follow-up</h3>
+      <p class="sub">
+        <span data-i18n="pendingFollowUpHelp">Automatically identify pending requests that have been waiting for more than 48 hours.</span>
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <span data-i18n="requestsNeedingFollowUp">Requests needing follow-up</span>
+          <h2 id="followUpCount">0</h2>
+        </div>
+      </div>
+
+      <button id="refreshFollowUps" type="button">
+  <span data-i18n="refreshFollowUps">Refresh follow-ups</span>
+</button>
+      <div id="followUpRequests" class="sub">
+        <span data-i18n="loadingFollowUps">Loading follow-up requests...</span>
+      </div>
+      <div class="card">
+  <h3 data-i18n="customerResponseReminders">Customer response reminders</h3>
+  <p class="sub">
+    <span data-i18n="waitingCustomerHelp">Requests currently waiting for a customer response.</span>
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <span data-i18n="waitingForCustomer">Waiting for customer</span>
+      <h2 id="customerResponseCount">0</h2>
+    </div>
+  </div>
+
+  <button id="refreshCustomerResponses" type="button">
+    <span data-i18n="refreshReminders">Refresh reminders</span>
+  </button>
+
+  <div id="customerResponseRequests" class="sub">
+    <span data-i18n="loadingReminders">Loading customer reminders...</span>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+      <section id="calendarView" class="view-section hidden">
+  <div class="card">
+    <h2 data-i18n="calendarTitle">Calendar</h2>
+    <p class="sub"><span data-i18n="calendarSubtitle">Manage appointments, technical visits and scheduled jobs.</span></p>
+
+    <div class="card">
+      <h3 data-i18n="createAppointment">Create appointment</h3>
+
+      <form id="appointmentForm">
+        <label for="appointmentTitle" data-i18n="appointmentTitleLabel">Appointment title</label>
+        <input id="appointmentTitle" type="text"
+          placeholder="e.g. Plumbing inspection" data-i18n-placeholder="appointmentTitlePlaceholder" required>
+
+        <label for="appointmentCustomer" data-i18n="customer">Customer</label>
+        <select id="appointmentCustomer">
+          <option value="" data-i18n="noCustomerSelected">No customer selected</option>
+        </select>
+
+        <label for="appointmentDate" data-i18n="dateAndTime">Date and time</label>
+        <input id="appointmentDate" type="datetime-local" required>
+
+        <label for="appointmentDescription" data-i18n="description">Description</label>
+        <textarea id="appointmentDescription"
+          placeholder="Appointment details" data-i18n-placeholder="appointmentDescriptionPlaceholder"></textarea>
+
+        <button type="submit" data-i18n="saveAppointment">Save appointment</button>
+        <p id="appointmentMessage" class="sub"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="upcomingAppointments">Upcoming appointments</h3>
+      <div id="appointmentsList" class="sub">
+        <span data-i18n="loadingAppointments">Loading appointments...</span>
+      </div>
+    </div>
+  </div>
+</section>
+      <section id="analyticsView" class="view-section hidden">
+  <div class="card">
+    <h2 data-i18n="analyticsTitle">Business Analytics</h2>
+    <p class="sub"><span data-i18n="analyticsSubtitle">Understand your business performance.</span></p>
+
+    <div class="stats">
+      <div class="stat">
+        <span data-i18n="totalRequests">Total requests</span>
+        <h2 id="analyticsTotal">0</h2>
+      </div>
+
+      <div class="stat">
+        <span data-i18n="pendingRequests">Pending requests</span>
+        <h2 id="analyticsPending">0</h2>
+      </div>
+
+      <div class="stat">
+        <span data-i18n="completedRequests">Completed requests</span>
+        <h2 id="analyticsCompleted">0</h2>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="requestsByPriority">Requests by priority</h3>
+      <p id="analyticsPriority" class="sub"><span data-i18n="loadingAnalytics">Loading analytics...</span></p>
+      <div id="priorityChart" class="analytics-chart"></div>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="requestsByService">Requests by service</h3>
+      <p id="analyticsServices" class="sub" data-i18n="loadingAnalytics">Loading analytics...</p>
+      <div id="servicesChart" class="analytics-chart"></div>
+    </div>
+  </div>
+</section>
+      <section id="settingsView" class="view-section hidden">
+  <div class="card">
+    <h2 data-i18n="settingsTitle">Settings</h2>
+    <p class="sub" data-i18n="settingsSubtitle">Manage your company information and preferences.</p>
+    <div class="card">
+      <h3 data-i18n="preferencesTitle">Preferences</h3>
+      <label for="interfaceLanguage" data-i18n="interfaceLanguageLabel">Interface language</label>
+      <select id="interfaceLanguage" aria-label="Interface language" data-i18n-aria-label="interfaceLanguageLabel">
+        <option value="en">English</option><option value="es">Español</option>
+        <option value="fr">Français</option><option value="it">Italiano</option>
+        <option value="de">Deutsch</option>
+      </select>
+      <p class="sub" data-i18n="languageHelp">This changes the interface language on this device. Request content and AI-generated replies keep their own language.</p>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="companyInformation">Company information</h3>
+
+      <form id="companySettingsForm">
+        <label for="settingsCompanyName" data-i18n="companyNameLabel">Company name</label>
+        <input
+          type="text"
+          id="settingsCompanyName"
+          placeholder="Enter your company name" data-i18n-placeholder="companyNamePlaceholder"
+          required
+        >
+
+        <button type="submit" data-i18n="saveChanges">Save changes</button>
+        <p id="settingsMessage" class="sub"></p>
+      </form>
+    </div>
+  </div>
+</section>
+      <section id="customersView" class="view-section hidden">
+  <div class="card">
+    <h2 data-i18n="crmTitle">Customer CRM</h2>
+    <p class="sub" data-i18n="crmSubtitle">Manage all your customers in one place.</p>
+    <div style="margin: 15px 0;">
+  <input
+    id="customerSearch"
+    type="search"
+    placeholder="Search customers by name, email or phone..." data-i18n-placeholder="customerSearchPlaceholder"
+    style="width:100%;"
+  >
+</div>
+<div id="customerProfileView" class="card hidden">
+  <button id="backToCustomers" type="button" data-i18n="backToCustomers">← Back to customers</button>
+
+  <h2 id="profileCustomerName" data-i18n="customerProfile">Customer profile</h2>
+
+  <div class="card">
+  <h3 data-i18n="contactInformation">Contact information</h3>
+  <p id="profileCustomerEmail"></p>
+  <p id="profileCustomerPhone"></p>
+    <p id="profileLastActivity" data-i18n="lastActivity">Last activity: —</p>
+<div class="stats">
+  <div class="stat">
+    <span data-i18n="totalRequests">Total requests</span>
+    <h2 id="profileRequestCount">0</h2>
+  </div>
+
+  <div class="stat">
+    <span data-i18n="totalAppointments">Total appointments</span>
+    <h2 id="profileAppointmentCount">0</h2>
+  </div>
+</div>
+  <button id="editCustomerButton" type="button" data-i18n="editCustomer">
+    Edit customer
+  </button>
+
+  <form id="editCustomerForm" class="hidden">
+    <label for="editCustomerName" data-i18n="customerName">Customer name</label>
+    <input id="editCustomerName" type="text" required>
+
+    <label for="editCustomerEmail" data-i18n="email">Email</label>
+    <input id="editCustomerEmail" type="email">
+
+    <label for="editCustomerPhone" data-i18n="phone">Phone</label>
+    <input id="editCustomerPhone" type="text">
+
+    <button type="submit" data-i18n="saveChanges">Save changes</button>
+    <button id="cancelCustomerEdit" type="button" data-i18n="cancel">Cancel</button>
+
+    <p id="editCustomerMessage" class="sub"></p>
+  </form>
+</div>
+
+  <div class="card">
+    <h3 data-i18n="serviceRequests">Service requests</h3>
+    <div id="profileCustomerRequests"></div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="appointments">Appointments</h3>
+    <div id="profileCustomerAppointments"></div>
+  </div>
+</div>
+    <div id="customersTableContainer" style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="customer">Customer</th>
+            <th data-i18n="email">Email</th>
+            <th data-i18n="phone">Phone</th>
+          </tr>
+        </thead>
+        <tbody id="customersTable">
+          <tr><td colspan="4" data-i18n="loadingCustomers">Loading customers...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+     </div>
+   </div>
+ </section>
+</main>
+
+<footer>AUTONOMIQ © 2026</footer>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// INTRODUCE AQUÍ TUS DATOS DE SUPABASE
+const SUPABASE_URL = 'https://agizfwkfguahrkjxedrc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_QwDF1GpcRF0B5Ou1voeqPA_OQxuolOY';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentCompany = null;
+
+const $ = id => document.getElementById(id);
+
+const interfaceTranslations = {
+en:{updatingPassword:"Updating password...",resetPassword:"Forgot your password?",resetPasswordHelp:"Enter your account email and we will send you a secure password reset link.",sendResetLink:"Send reset link",requestingPasswordReset:"Sending password reset email...",passwordResetEmailSent:"If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.",passwordResetEmailFailedPrefix:"Could not send password reset email: ",newPasswordTitle:"Set a new password",newPasswordLabel:"New password",confirmNewPasswordLabel:"Confirm new password",passwordsDoNotMatch:"The passwords do not match.",passwordMinLength:"Use at least 8 characters.",updatePassword:"Update password",passwordUpdated:"Password updated. Please sign in with your new password.",passwordUpdateFailedPrefix:"Could not update password: ",navDashboard:'Dashboard',navCustomers:'Customers',navRequests:'Requests',navAiManager:'AI Manager',navAutomations:'Automations',navCalendar:'Calendar',navAnalytics:'Analytics',navSettings:'Settings',dashboardTitle:'Business Dashboard',dashboardSubtitle:'Your intelligent business management platform.',settingsTitle:'Settings',settingsSubtitle:'Manage your company information and preferences.',companyInformation:'Company information',companyNameLabel:'Company name',saveChanges:'Save changes',preferencesTitle:'Preferences',interfaceLanguageLabel:'Interface language',languageHelp:'Your interface language is saved to your account and follows you across devices. Request content and AI-generated replies keep their own language.'},
+es:{updatingPassword:"Actualizando contraseña...",resetPassword:"¿Has olvidado tu contraseña?",resetPasswordHelp:"Introduce el correo de tu cuenta y te enviaremos un enlace seguro para restablecerla.",sendResetLink:"Enviar enlace de recuperación",requestingPasswordReset:"Enviando el correo de recuperación...",passwordResetEmailSent:"Si existe una cuenta con ese correo, se ha enviado un enlace de recuperación. Revisa tu bandeja de entrada y spam.",passwordResetEmailFailedPrefix:"No se pudo enviar el correo de recuperación: ",newPasswordTitle:"Establece una contraseña nueva",newPasswordLabel:"Nueva contraseña",confirmNewPasswordLabel:"Confirma la nueva contraseña",passwordsDoNotMatch:"Las contraseñas no coinciden.",passwordMinLength:"Utiliza al menos 8 caracteres.",updatePassword:"Actualizar contraseña",passwordUpdated:"Contraseña actualizada. Inicia sesión con tu nueva contraseña.",passwordUpdateFailedPrefix:"No se pudo actualizar la contraseña: ",navDashboard:'Panel',navCustomers:'Clientes',navRequests:'Solicitudes',navAiManager:'Gestor IA',navAutomations:'Automatizaciones',navCalendar:'Calendario',navAnalytics:'Analíticas',navSettings:'Configuración',dashboardTitle:'Panel de empresa',dashboardSubtitle:'Tu plataforma inteligente de gestión empresarial.',settingsTitle:'Configuración',settingsSubtitle:'Gestiona la información y las preferencias de tu empresa.',companyInformation:'Información de la empresa',companyNameLabel:'Nombre de la empresa',saveChanges:'Guardar cambios',preferencesTitle:'Preferencias',interfaceLanguageLabel:'Idioma de la interfaz',languageHelp:'El idioma de la interfaz se guarda en tu cuenta y se mantiene en tus dispositivos. Las solicitudes y respuestas generadas por IA mantienen su propio idioma.'},
+fr:{updatingPassword:"Mise à jour du mot de passe...",resetPassword:"Mot de passe oublié ?",resetPasswordHelp:"Saisissez l’e-mail de votre compte pour recevoir un lien sécurisé de réinitialisation.",sendResetLink:"Envoyer le lien",requestingPasswordReset:"Envoi de l’e-mail de réinitialisation...",passwordResetEmailSent:"Si un compte existe pour cette adresse, un lien de réinitialisation a été envoyé. Vérifiez votre boîte de réception et les courriers indésirables.",passwordResetEmailFailedPrefix:"Impossible d’envoyer l’e-mail de réinitialisation : ",newPasswordTitle:"Définir un nouveau mot de passe",newPasswordLabel:"Nouveau mot de passe",confirmNewPasswordLabel:"Confirmer le nouveau mot de passe",passwordsDoNotMatch:"Les mots de passe ne correspondent pas.",passwordMinLength:"Utilisez au moins 8 caractères.",updatePassword:"Mettre à jour le mot de passe",passwordUpdated:"Mot de passe mis à jour. Connectez-vous avec votre nouveau mot de passe.",passwordUpdateFailedPrefix:"Impossible de mettre à jour le mot de passe : ",navDashboard:'Tableau de bord',navCustomers:'Clients',navRequests:'Demandes',navAiManager:'Gestionnaire IA',navAutomations:'Automatisations',navCalendar:'Calendrier',navAnalytics:'Analyses',navSettings:'Paramètres',dashboardTitle:'Tableau de bord entreprise',dashboardSubtitle:'Votre plateforme intelligente de gestion d’entreprise.',settingsTitle:'Paramètres',settingsSubtitle:'Gérez les informations et les préférences de votre entreprise.',companyInformation:'Informations sur l’entreprise',companyNameLabel:'Nom de l’entreprise',saveChanges:'Enregistrer',preferencesTitle:'Préférences',interfaceLanguageLabel:'Langue de l’interface',languageHelp:'La langue de l’interface est enregistrée dans votre compte et vous suit sur vos appareils. Le contenu des demandes et les réponses de l’IA conservent leur propre langue.'},
+it:{updatingPassword:"Aggiornamento della password...",resetPassword:"Password dimenticata?",resetPasswordHelp:"Inserisci l’e-mail del tuo account per ricevere un link sicuro di reimpostazione.",sendResetLink:"Invia link di reimpostazione",requestingPasswordReset:"Invio dell’e-mail di reimpostazione...",passwordResetEmailSent:"Se esiste un account con questo indirizzo, è stato inviato un link per reimpostare la password. Controlla la posta in arrivo e lo spam.",passwordResetEmailFailedPrefix:"Impossibile inviare l’e-mail di reimpostazione: ",newPasswordTitle:"Imposta una nuova password",newPasswordLabel:"Nuova password",confirmNewPasswordLabel:"Conferma la nuova password",passwordsDoNotMatch:"Le password non coincidono.",passwordMinLength:"Usa almeno 8 caratteri.",updatePassword:"Aggiorna password",passwordUpdated:"Password aggiornata. Accedi con la nuova password.",passwordUpdateFailedPrefix:"Impossibile aggiornare la password: ",navDashboard:'Dashboard',navCustomers:'Clienti',navRequests:'Richieste',navAiManager:'Gestore IA',navAutomations:'Automazioni',navCalendar:'Calendario',navAnalytics:'Analisi',navSettings:'Impostazioni',dashboardTitle:'Dashboard aziendale',dashboardSubtitle:'La tua piattaforma intelligente per la gestione aziendale.',settingsTitle:'Impostazioni',settingsSubtitle:'Gestisci le informazioni e le preferenze della tua azienda.',companyInformation:'Informazioni aziendali',companyNameLabel:'Nome azienda',saveChanges:'Salva modifiche',preferencesTitle:'Preferenze',interfaceLanguageLabel:'Lingua dell’interfaccia',languageHelp:'La lingua dell’interfaccia viene salvata nel tuo account e sincronizzata tra i dispositivi. Il contenuto delle richieste e le risposte dell’IA mantengono la propria lingua.'},
+de:{updatingPassword:"Passwort wird aktualisiert...",resetPassword:"Passwort vergessen?",resetPasswordHelp:"Gib deine Konto-E-Mail-Adresse ein. Wir senden dir einen sicheren Link zum Zurücksetzen des Passworts.",sendResetLink:"Link zum Zurücksetzen senden",requestingPasswordReset:"E-Mail zum Zurücksetzen wird gesendet...",passwordResetEmailSent:"Falls ein Konto mit dieser E-Mail-Adresse existiert, wurde ein Link zum Zurücksetzen gesendet. Prüfe deinen Posteingang und Spam-Ordner.",passwordResetEmailFailedPrefix:"E-Mail zum Zurücksetzen konnte nicht gesendet werden: ",newPasswordTitle:"Neues Passwort festlegen",newPasswordLabel:"Neues Passwort",confirmNewPasswordLabel:"Neues Passwort bestätigen",passwordsDoNotMatch:"Die Passwörter stimmen nicht überein.",passwordMinLength:"Verwende mindestens 8 Zeichen.",updatePassword:"Passwort aktualisieren",passwordUpdated:"Passwort aktualisiert. Melde dich mit deinem neuen Passwort an.",passwordUpdateFailedPrefix:"Passwort konnte nicht aktualisiert werden: ",navDashboard:'Übersicht',navCustomers:'Kunden',navRequests:'Anfragen',navAiManager:'KI-Manager',navAutomations:'Automatisierungen',navCalendar:'Kalender',navAnalytics:'Analysen',navSettings:'Einstellungen',dashboardTitle:'Unternehmensübersicht',dashboardSubtitle:'Ihre intelligente Plattform für Unternehmensverwaltung.',settingsTitle:'Einstellungen',settingsSubtitle:'Verwalten Sie Unternehmensinformationen und Einstellungen.',companyInformation:'Unternehmensinformationen',companyNameLabel:'Unternehmensname',saveChanges:'Änderungen speichern',preferencesTitle:'Präferenzen',interfaceLanguageLabel:'Sprache der Benutzeroberfläche',languageHelp:'Die Sprache der Benutzeroberfläche wird in Ihrem Konto gespeichert und auf Ihren Geräten synchronisiert. Anfrageinhalte und KI-generierte Antworten behalten ihre jeweilige Sprache.'}
+};
+const extendedInterfaceTranslations={"en":{"crmTitle":"Customer CRM","crmSubtitle":"Manage all your customers in one place.","customerSearchPlaceholder":"Search customers by name, email or phone...","customerProfile":"Customer profile","contactInformation":"Contact information","totalRequests":"Total requests","totalAppointments":"Total appointments","serviceRequests":"Service requests","appointments":"Appointments","customer":"Customer","email":"Email","phone":"Phone","customerEnquiries":"Customer enquiries","searchFilterRequests":"Search and filter requests","requestSearchPlaceholder":"Search customer or request...","allStatuses":"All statuses","pending":"Pending","inProgress":"In progress","completed":"Completed","cancelled":"Cancelled","allPriorities":"All priorities","high":"High","medium":"Medium","low":"Low","allServices":"All services","service":"Service","status":"Status","priority":"Priority","aiSummary":"AI Summary","suggestedReply":"Suggested Reply","action":"Action","aiManagerTitle":"AI Manager","highPriorityRequests":"High-priority requests","overdueFollowUps":"Follow-ups overdue (48h+)","notAnalyzed":"Not analyzed","openRequests":"Open requests","priorityAttention":"Priority attention","followUpRecommendations":"Follow-up recommendations","requestsToReview":"Requests to review"},"es":{"crmTitle":"CRM de clientes","crmSubtitle":"Gestiona todos tus clientes desde un mismo lugar.","customerSearchPlaceholder":"Buscar clientes por nombre, correo o teléfono...","customerProfile":"Perfil del cliente","contactInformation":"Información de contacto","totalRequests":"Solicitudes totales","totalAppointments":"Citas totales","serviceRequests":"Solicitudes de servicio","appointments":"Citas","customer":"Cliente","email":"Correo electrónico","phone":"Teléfono","customerEnquiries":"Solicitudes de clientes","searchFilterRequests":"Buscar y filtrar solicitudes","requestSearchPlaceholder":"Buscar cliente o solicitud...","allStatuses":"Todos los estados","pending":"Pendiente","inProgress":"En curso","completed":"Completada","cancelled":"Cancelada","allPriorities":"Todas las prioridades","high":"Alta","medium":"Media","low":"Baja","allServices":"Todos los servicios","service":"Servicio","status":"Estado","priority":"Prioridad","aiSummary":"Resumen IA","suggestedReply":"Respuesta sugerida","action":"Acción","aiManagerTitle":"Gestor de IA","highPriorityRequests":"Solicitudes de prioridad alta","overdueFollowUps":"Seguimientos atrasados (48 h+)","notAnalyzed":"Sin analizar","openRequests":"Solicitudes abiertas","priorityAttention":"Atención prioritaria","followUpRecommendations":"Recomendaciones de seguimiento","requestsToReview":"Solicitudes por revisar"},"fr":{"crmTitle":"CRM clients","crmSubtitle":"Gérez tous vos clients au même endroit.","customerSearchPlaceholder":"Rechercher par nom, e-mail ou téléphone...","customerProfile":"Profil client","contactInformation":"Coordonnées","totalRequests":"Total des demandes","totalAppointments":"Total des rendez-vous","serviceRequests":"Demandes de service","appointments":"Rendez-vous","customer":"Client","email":"E-mail","phone":"Téléphone","customerEnquiries":"Demandes des clients","searchFilterRequests":"Rechercher et filtrer les demandes","requestSearchPlaceholder":"Rechercher un client ou une demande...","allStatuses":"Tous les statuts","pending":"En attente","inProgress":"En cours","completed":"Terminée","cancelled":"Annulée","allPriorities":"Toutes les priorités","high":"Haute","medium":"Moyenne","low":"Basse","allServices":"Tous les services","service":"Service","status":"Statut","priority":"Priorité","aiSummary":"Résumé IA","suggestedReply":"Réponse suggérée","action":"Action","aiManagerTitle":"Gestionnaire IA","highPriorityRequests":"Demandes prioritaires","overdueFollowUps":"Suivis en retard (48 h+)","notAnalyzed":"Non analysées","openRequests":"Demandes ouvertes","priorityAttention":"Attention prioritaire","followUpRecommendations":"Recommandations de suivi","requestsToReview":"Demandes à examiner"},"it":{"crmTitle":"CRM clienti","crmSubtitle":"Gestisci tutti i clienti in un unico posto.","customerSearchPlaceholder":"Cerca per nome, e-mail o telefono...","customerProfile":"Profilo cliente","contactInformation":"Informazioni di contatto","totalRequests":"Richieste totali","totalAppointments":"Appuntamenti totali","serviceRequests":"Richieste di servizio","appointments":"Appuntamenti","customer":"Cliente","email":"E-mail","phone":"Telefono","customerEnquiries":"Richieste dei clienti","searchFilterRequests":"Cerca e filtra le richieste","requestSearchPlaceholder":"Cerca cliente o richiesta...","allStatuses":"Tutti gli stati","pending":"In attesa","inProgress":"In corso","completed":"Completata","cancelled":"Annullata","allPriorities":"Tutte le priorità","high":"Alta","medium":"Media","low":"Bassa","allServices":"Tutti i servizi","service":"Servizio","status":"Stato","priority":"Priorità","aiSummary":"Riepilogo IA","suggestedReply":"Risposta suggerita","action":"Azione","aiManagerTitle":"Gestore IA","highPriorityRequests":"Richieste ad alta priorità","overdueFollowUps":"Follow-up in ritardo (48h+)","notAnalyzed":"Non analizzate","openRequests":"Richieste aperte","priorityAttention":"Attenzione prioritaria","followUpRecommendations":"Suggerimenti di follow-up","requestsToReview":"Richieste da esaminare"},"de":{"crmTitle":"Kundenverwaltung","crmSubtitle":"Verwalten Sie alle Kunden zentral an einem Ort.","customerSearchPlaceholder":"Nach Name, E-Mail oder Telefon suchen...","customerProfile":"Kundenprofil","contactInformation":"Kontaktinformationen","totalRequests":"Anfragen gesamt","totalAppointments":"Termine gesamt","serviceRequests":"Serviceanfragen","appointments":"Termine","customer":"Kunde","email":"E-Mail","phone":"Telefon","customerEnquiries":"Kundenanfragen","searchFilterRequests":"Anfragen suchen und filtern","requestSearchPlaceholder":"Kunde oder Anfrage suchen...","allStatuses":"Alle Status","pending":"Ausstehend","inProgress":"In Bearbeitung","completed":"Abgeschlossen","cancelled":"Storniert","allPriorities":"Alle Prioritäten","high":"Hoch","medium":"Mittel","low":"Niedrig","allServices":"Alle Services","service":"Service","status":"Status","priority":"Priorität","aiSummary":"KI-Zusammenfassung","suggestedReply":"Antwortvorschlag","action":"Aktion","aiManagerTitle":"KI-Manager","highPriorityRequests":"Anfragen mit hoher Priorität","overdueFollowUps":"Überfällige Nachfassaktionen (48h+)","notAnalyzed":"Nicht analysiert","openRequests":"Offene Anfragen","priorityAttention":"Dringende Aufmerksamkeit","followUpRecommendations":"Empfehlungen zur Nachverfolgung","requestsToReview":"Zu prüfende Anfragen"}};
+
+Object.assign(extendedInterfaceTranslations.en, {"logIn":"Log in","createAccount":"Create account","createCompany":"Create company","logOut":"Log out","importantUpdates":"Important updates about your business.","nextCustomerVisits":"Your next scheduled customer visits.","selectService":"Select a service","serviceCleaning":"Cleaning","serviceHomeRenovation":"Home renovation","serviceMaintenance":"Maintenance","servicePlumbing":"Plumbing","serviceElectrical":"Electrical work","serviceAirConditioning":"Air conditioning","serviceOther":"Other","registerRequest":"Register request","backToCustomers":"← Back to customers","lastActivity":"Last activity: —","customerName":"Customer name","cancel":"Cancel"});
+Object.assign(extendedInterfaceTranslations.es, {"logIn":"Iniciar sesión","createAccount":"Crear cuenta","createCompany":"Crear empresa","logOut":"Cerrar sesión","importantUpdates":"Actualizaciones importantes sobre tu empresa.","nextCustomerVisits":"Tus próximas visitas programadas a clientes.","selectService":"Selecciona un servicio","serviceCleaning":"Limpieza","serviceHomeRenovation":"Reformas del hogar","serviceMaintenance":"Mantenimiento","servicePlumbing":"Fontanería","serviceElectrical":"Trabajos eléctricos","serviceAirConditioning":"Aire acondicionado","serviceOther":"Otro","registerRequest":"Registrar solicitud","backToCustomers":"← Volver a clientes","lastActivity":"Última actividad: —","customerName":"Nombre del cliente","cancel":"Cancelar"});
+Object.assign(extendedInterfaceTranslations.fr, {"logIn":"Se connecter","createAccount":"Créer un compte","createCompany":"Créer une entreprise","logOut":"Se déconnecter","importantUpdates":"Informations importantes concernant votre entreprise.","nextCustomerVisits":"Vos prochaines visites clients planifiées.","selectService":"Sélectionner un service","serviceCleaning":"Nettoyage","serviceHomeRenovation":"Rénovation de la maison","serviceMaintenance":"Maintenance","servicePlumbing":"Plomberie","serviceElectrical":"Travaux électriques","serviceAirConditioning":"Climatisation","serviceOther":"Autre","registerRequest":"Enregistrer la demande","backToCustomers":"← Retour aux clients","lastActivity":"Dernière activité : —","customerName":"Nom du client","cancel":"Annuler"});
+Object.assign(extendedInterfaceTranslations.it, {"logIn":"Accedi","createAccount":"Crea account","createCompany":"Crea azienda","logOut":"Esci","importantUpdates":"Aggiornamenti importanti sulla tua azienda.","nextCustomerVisits":"Le prossime visite ai clienti programmate.","selectService":"Seleziona un servizio","serviceCleaning":"Pulizia","serviceHomeRenovation":"Ristrutturazione casa","serviceMaintenance":"Manutenzione","servicePlumbing":"Idraulica","serviceElectrical":"Lavori elettrici","serviceAirConditioning":"Aria condizionata","serviceOther":"Altro","registerRequest":"Registra richiesta","backToCustomers":"← Torna ai clienti","lastActivity":"Ultima attività: —","customerName":"Nome cliente","cancel":"Annulla"});
+Object.assign(extendedInterfaceTranslations.de, {"logIn":"Anmelden","createAccount":"Konto erstellen","createCompany":"Unternehmen erstellen","logOut":"Abmelden","importantUpdates":"Wichtige Neuigkeiten zu Ihrem Unternehmen.","nextCustomerVisits":"Ihre nächsten geplanten Kundenbesuche.","selectService":"Service auswählen","serviceCleaning":"Reinigung","serviceHomeRenovation":"Hausrenovierung","serviceMaintenance":"Wartung","servicePlumbing":"Sanitär","serviceElectrical":"Elektroarbeiten","serviceAirConditioning":"Klimaanlage","serviceOther":"Sonstiges","registerRequest":"Anfrage registrieren","backToCustomers":"← Zurück zu Kunden","lastActivity":"Letzte Aktivität: —","customerName":"Kundenname","cancel":"Abbrechen"});
+// Complete translations for AI Manager's dynamically generated interface text.
+Object.assign(extendedInterfaceTranslations.en, {"noOpenHighPriority":"No open high-priority requests.","noPendingFollowUps":"No pending follow-ups older than 48 hours.","noOpenRequestsToReview":"No open requests to review.","priorityStatus":"Priority: High · Status: ","waitingSince":"Waiting since ","customerFallback":"Customer","serviceFallback":"Service","updatedJustNow":"Updated just now. These are recommendations based on the current request records.","noRequestsYet":"No requests available yet.","couldNotLoadInsights":"Could not load AI insights: ","dataUnavailable":"Data unavailable.","couldNotCompleteFollowUp":"Could not complete follow-up: ","markAsReviewed":"Mark as reviewed","couldNotIdentifyUser":"Could not identify the current user. Please sign in again.","couldNotMarkReviewed":"Could not mark request as reviewed. Apply the database migration first. Details: ","requestNotFound":"The request could not be located in the Requests list.","saving":"Saving..."});
+Object.assign(extendedInterfaceTranslations.es, {"noOpenHighPriority":"No hay solicitudes abiertas de prioridad alta.","noPendingFollowUps":"No hay seguimientos pendientes de más de 48 horas.","noOpenRequestsToReview":"No hay solicitudes abiertas por revisar.","priorityStatus":"Prioridad: Alta · Estado: ","waitingSince":"En espera desde ","customerFallback":"Cliente","serviceFallback":"Servicio","updatedJustNow":"Actualizado ahora. Estas recomendaciones se basan en las solicitudes actuales.","noRequestsYet":"Todavía no hay solicitudes.","couldNotLoadInsights":"No se han podido cargar los análisis de IA: ","dataUnavailable":"Datos no disponibles.","couldNotCompleteFollowUp":"No se ha podido completar el seguimiento: ","markAsReviewed":"Marcar como revisada","couldNotIdentifyUser":"No se ha podido identificar al usuario actual. Inicia sesión de nuevo.","couldNotMarkReviewed":"No se ha podido marcar la solicitud como revisada. Aplica primero la migración de base de datos. Detalles: ","requestNotFound":"No se ha encontrado la solicitud en la lista de solicitudes.","saving":"Guardando..."});
+Object.assign(extendedInterfaceTranslations.fr, {"noOpenHighPriority":"Aucune demande ouverte à priorité élevée.","noPendingFollowUps":"Aucun suivi en attente depuis plus de 48 heures.","noOpenRequestsToReview":"Aucune demande ouverte à examiner.","priorityStatus":"Priorité : élevée · Statut : ","waitingSince":"En attente depuis ","customerFallback":"Client","serviceFallback":"Service","updatedJustNow":"Mis à jour à l’instant. Ces recommandations reposent sur les demandes actuelles.","noRequestsYet":"Aucune demande pour le moment.","couldNotLoadInsights":"Impossible de charger les analyses IA : ","dataUnavailable":"Données indisponibles.","couldNotCompleteFollowUp":"Impossible de terminer le suivi : ","markAsReviewed":"Marquer comme examinée","couldNotIdentifyUser":"Impossible d’identifier l’utilisateur actuel. Veuillez vous reconnecter.","couldNotMarkReviewed":"Impossible de marquer la demande comme examinée. Appliquez d’abord la migration de base de données. Détails : ","requestNotFound":"La demande est introuvable dans la liste des demandes.","saving":"Enregistrement..."});
+Object.assign(extendedInterfaceTranslations.it, {"noOpenHighPriority":"Nessuna richiesta aperta ad alta priorità.","noPendingFollowUps":"Nessun follow-up in sospeso da oltre 48 ore.","noOpenRequestsToReview":"Nessuna richiesta aperta da esaminare.","priorityStatus":"Priorità: alta · Stato: ","waitingSince":"In attesa dal ","customerFallback":"Cliente","serviceFallback":"Servizio","updatedJustNow":"Aggiornato ora. Questi suggerimenti si basano sulle richieste attuali.","noRequestsYet":"Nessuna richiesta disponibile.","couldNotLoadInsights":"Impossibile caricare le analisi IA: ","dataUnavailable":"Dati non disponibili.","couldNotCompleteFollowUp":"Impossibile completare il follow-up: ","markAsReviewed":"Segna come esaminata","couldNotIdentifyUser":"Impossibile identificare l’utente corrente. Accedi di nuovo.","couldNotMarkReviewed":"Impossibile contrassegnare la richiesta come esaminata. Applica prima la migrazione del database. Dettagli: ","requestNotFound":"La richiesta non è stata trovata nell’elenco.","saving":"Salvataggio..."});
+Object.assign(extendedInterfaceTranslations.de, {"noOpenHighPriority":"Keine offenen Anfragen mit hoher Priorität.","noPendingFollowUps":"Keine ausstehenden Nachfassaktionen älter als 48 Stunden.","noOpenRequestsToReview":"Keine offenen Anfragen zur Prüfung.","priorityStatus":"Priorität: Hoch · Status: ","waitingSince":"Wartet seit ","customerFallback":"Kunde","serviceFallback":"Service","updatedJustNow":"Gerade aktualisiert. Diese Empfehlungen basieren auf den aktuellen Anfragedaten.","noRequestsYet":"Noch keine Anfragen vorhanden.","couldNotLoadInsights":"KI-Einblicke konnten nicht geladen werden: ","dataUnavailable":"Daten nicht verfügbar.","couldNotCompleteFollowUp":"Nachverfolgung konnte nicht abgeschlossen werden: ","markAsReviewed":"Als geprüft markieren","couldNotIdentifyUser":"Der aktuelle Benutzer konnte nicht identifiziert werden. Bitte erneut anmelden.","couldNotMarkReviewed":"Anfrage konnte nicht als geprüft markiert werden. Bitte zuerst die Datenbankmigration anwenden. Details: ","requestNotFound":"Die Anfrage wurde nicht in der Anfrageliste gefunden.","saving":"Wird gespeichert..."});
+
+Object.assign(extendedInterfaceTranslations.en, {"authTitle":"Access your account","companyProfileTitle":"Create your company profile","notificationsTitle":"Notifications","loadingNotifications":"Loading notifications...","loadingUpcomingAppointments":"Loading upcoming appointments...","newCustomerRequest":"New customer request","emailAddressPlaceholder":"Email address","passwordPlaceholder":"Password","companyNamePlaceholder":"Company name","customerNamePlaceholder":"Customer name","customerEmailPlaceholder":"Customer email","phoneOptionalPlaceholder":"Phone (optional)","serviceDescriptionPlaceholder":"Describe the requested service","servicePlumbingFilter":"Plumbing","serviceElectricalFilter":"Electrical","serviceCleaningFilter":"Cleaning","serviceAirConditioningFilter":"Air conditioning and heating","serviceRenovationsFilter":"Renovations","serviceMaintenanceFilter":"Maintenance","loading":"Loading...","loadingCustomers":"Loading customers...","editCustomer":"Edit customer"});
+Object.assign(extendedInterfaceTranslations.es, {"authTitle":"Accede a tu cuenta","companyProfileTitle":"Crea el perfil de tu empresa","notificationsTitle":"Notificaciones","loadingNotifications":"Cargando notificaciones...","loadingUpcomingAppointments":"Cargando próximas citas...","newCustomerRequest":"Nueva solicitud de cliente","emailAddressPlaceholder":"Correo electrónico","passwordPlaceholder":"Contraseña","companyNamePlaceholder":"Nombre de la empresa","customerNamePlaceholder":"Nombre del cliente","customerEmailPlaceholder":"Correo del cliente","phoneOptionalPlaceholder":"Teléfono (opcional)","serviceDescriptionPlaceholder":"Describe el servicio solicitado","servicePlumbingFilter":"Fontanería","serviceElectricalFilter":"Electricidad","serviceCleaningFilter":"Limpieza","serviceAirConditioningFilter":"Aire acondicionado y calefacción","serviceRenovationsFilter":"Reformas","serviceMaintenanceFilter":"Mantenimiento","loading":"Cargando...","loadingCustomers":"Cargando clientes...","editCustomer":"Editar cliente"});
+Object.assign(extendedInterfaceTranslations.fr, {"authTitle":"Accéder à votre compte","companyProfileTitle":"Créer le profil de votre entreprise","notificationsTitle":"Notifications","loadingNotifications":"Chargement des notifications...","loadingUpcomingAppointments":"Chargement des prochains rendez-vous...","newCustomerRequest":"Nouvelle demande client","emailAddressPlaceholder":"Adresse e-mail","passwordPlaceholder":"Mot de passe","companyNamePlaceholder":"Nom de l’entreprise","customerNamePlaceholder":"Nom du client","customerEmailPlaceholder":"E-mail du client","phoneOptionalPlaceholder":"Téléphone (facultatif)","serviceDescriptionPlaceholder":"Décrivez le service demandé","servicePlumbingFilter":"Plomberie","serviceElectricalFilter":"Électricité","serviceCleaningFilter":"Nettoyage","serviceAirConditioningFilter":"Climatisation et chauffage","serviceRenovationsFilter":"Rénovations","serviceMaintenanceFilter":"Maintenance","loading":"Chargement...","loadingCustomers":"Chargement des clients...","editCustomer":"Modifier le client"});
+Object.assign(extendedInterfaceTranslations.it, {"authTitle":"Accedi al tuo account","companyProfileTitle":"Crea il profilo della tua azienda","notificationsTitle":"Notifiche","loadingNotifications":"Caricamento notifiche...","loadingUpcomingAppointments":"Caricamento dei prossimi appuntamenti...","newCustomerRequest":"Nuova richiesta cliente","emailAddressPlaceholder":"Indirizzo e-mail","passwordPlaceholder":"Password","companyNamePlaceholder":"Nome azienda","customerNamePlaceholder":"Nome cliente","customerEmailPlaceholder":"E-mail cliente","phoneOptionalPlaceholder":"Telefono (facoltativo)","serviceDescriptionPlaceholder":"Descrivi il servizio richiesto","servicePlumbingFilter":"Idraulica","serviceElectricalFilter":"Elettricità","serviceCleaningFilter":"Pulizia","serviceAirConditioningFilter":"Aria condizionata e riscaldamento","serviceRenovationsFilter":"Ristrutturazioni","serviceMaintenanceFilter":"Manutenzione","loading":"Caricamento...","loadingCustomers":"Caricamento clienti...","editCustomer":"Modifica cliente"});
+Object.assign(extendedInterfaceTranslations.de, {"authTitle":"Bei Ihrem Konto anmelden","companyProfileTitle":"Unternehmensprofil erstellen","notificationsTitle":"Benachrichtigungen","loadingNotifications":"Benachrichtigungen werden geladen...","loadingUpcomingAppointments":"Bevorstehende Termine werden geladen...","newCustomerRequest":"Neue Kundenanfrage","emailAddressPlaceholder":"E-Mail-Adresse","passwordPlaceholder":"Passwort","companyNamePlaceholder":"Unternehmensname","customerNamePlaceholder":"Kundenname","customerEmailPlaceholder":"Kunden-E-Mail","phoneOptionalPlaceholder":"Telefon (optional)","serviceDescriptionPlaceholder":"Beschreiben Sie die gewünschte Dienstleistung","servicePlumbingFilter":"Sanitär","serviceElectricalFilter":"Elektroarbeiten","serviceCleaningFilter":"Reinigung","serviceAirConditioningFilter":"Klimaanlage und Heizung","serviceRenovationsFilter":"Renovierungen","serviceMaintenanceFilter":"Wartung","loading":"Wird geladen...","loadingCustomers":"Kunden werden geladen...","editCustomer":"Kunden bearbeiten"});
+
+Object.assign(extendedInterfaceTranslations.en, { "languageSaved": "Language preference saved to your account." });
+Object.assign(extendedInterfaceTranslations.es, { "languageSaved": "El idioma se ha guardado en tu cuenta." });
+Object.assign(extendedInterfaceTranslations.fr, { "languageSaved": "La langue a été enregistrée dans votre compte." });
+Object.assign(extendedInterfaceTranslations.it, { "languageSaved": "La lingua è stata salvata nel tuo account." });
+Object.assign(extendedInterfaceTranslations.de, { "languageSaved": "Die Spracheinstellung wurde in Ihrem Konto gespeichert." });
+
+Object.assign(extendedInterfaceTranslations.en, {"companyLoadFailedPrefix":"Could not load company: ","responseWaitFailedPrefix":"Could not update customer response status: ","requestsLoadFailedPrefix":"Could not load requests: ","requestStatusUpdateFailed":"Could not update request status.","requestStatusUpdated":"Request status updated successfully.","requestReplySaveFailed":"Could not save the reply.","requestReplyUpdated":"Reply updated successfully.","customersLoadFailed":"Could not load customers.","customerNameRequired":"Customer name is required.","customerUpdated":"Customer updated successfully.","comingSoon":"This section is coming soon.","requiredFields":"Please complete the required fields.","appointmentSaving":"Saving appointment...","appointmentSaveFailedPrefix":"Could not save appointment: ","appointmentSaved":"Appointment saved successfully.","companyNameRequired":"Company name cannot be empty.","companyNameUpdated":"Company name updated successfully.","signingIn":"Signing in...","signInFailedPrefix":"Sign-in failed: ","creatingAccount":"Creating account...","confirmAccountEmail":"Check your email to confirm your account, then log in.","accountCreated":"Account created.","creatingCompany":"Creating company...","pleaseLogInAgain":"Please log in again.","savingRequest":"Saving request...","requestSavedAnalyzing":"Request saved. Analyzing automatically...","requestSavedAnalyzed":"Request saved and analyzed successfully.","notificationsLoadFailed":"Could not load all notifications.","noNewNotifications":"You have no new notifications.","upcomingAppointmentsLoadFailed":"Could not load upcoming appointments.","noUpcomingAppointments":"No upcoming appointments.","customerProfileLoadFailed":"Could not load customer profile.","customerActivityLoadFailed":"Could not load all customer activity.","customerRequestsCheckFailed":"Could not check customer requests.","customerDeleteBlocked":"This customer has service requests and cannot be deleted. Their history is protected.","customerDeleteConfirm":"Are you sure you want to delete this customer? This action cannot be undone.","customerDeleteFailedPrefix":"Could not delete customer: ","customerDeleteSuccess":"Customer deleted successfully.","appointmentUpdateFailedPrefix":"Could not update appointment: ","companyPrefix":"Company: ","emailPrefix":"Email: ","phonePrefix":"Phone: ","noCustomerSelected":"No customer selected.","noMatchingRequests":"No matching requests found.","noCustomersYet":"No customers registered yet.","customerFallback":"Customer","serviceFallback":"Service","profileView":"View profile","deleteAction":"Delete","requestStatusWaiting":"Request marked as waiting for customer response.","requestStatusNotWaiting":"Request no longer marked as waiting for customer response."});
+Object.assign(extendedInterfaceTranslations.es, {"companyLoadFailedPrefix":"No se ha podido cargar la empresa: ","responseWaitFailedPrefix":"No se ha podido actualizar el estado de respuesta del cliente: ","requestsLoadFailedPrefix":"No se han podido cargar las solicitudes: ","requestStatusUpdateFailed":"No se ha podido actualizar el estado de la solicitud.","requestStatusUpdated":"Estado de la solicitud actualizado correctamente.","requestReplySaveFailed":"No se ha podido guardar la respuesta.","requestReplyUpdated":"Respuesta actualizada correctamente.","customersLoadFailed":"No se han podido cargar los clientes.","customerNameRequired":"El nombre del cliente es obligatorio.","customerUpdated":"Cliente actualizado correctamente.","comingSoon":"Esta sección estará disponible próximamente.","requiredFields":"Completa los campos obligatorios.","appointmentSaving":"Guardando cita...","appointmentSaveFailedPrefix":"No se ha podido guardar la cita: ","appointmentSaved":"Cita guardada correctamente.","companyNameRequired":"El nombre de la empresa no puede estar vacío.","companyNameUpdated":"Nombre de la empresa actualizado correctamente.","signingIn":"Iniciando sesión...","signInFailedPrefix":"No se ha podido iniciar sesión: ","creatingAccount":"Creando cuenta...","confirmAccountEmail":"Revisa tu correo para confirmar la cuenta y después inicia sesión.","accountCreated":"Cuenta creada.","creatingCompany":"Creando empresa...","pleaseLogInAgain":"Inicia sesión de nuevo.","savingRequest":"Guardando solicitud...","requestSavedAnalyzing":"Solicitud guardada. Analizando automáticamente...","requestSavedAnalyzed":"Solicitud guardada y analizada correctamente.","notificationsLoadFailed":"No se han podido cargar todas las notificaciones.","noNewNotifications":"No tienes notificaciones nuevas.","upcomingAppointmentsLoadFailed":"No se han podido cargar las próximas citas.","noUpcomingAppointments":"No hay próximas citas.","customerProfileLoadFailed":"No se ha podido cargar el perfil del cliente.","customerActivityLoadFailed":"No se ha podido cargar toda la actividad del cliente.","customerRequestsCheckFailed":"No se han podido comprobar las solicitudes del cliente.","customerDeleteBlocked":"Este cliente tiene solicitudes de servicio y no se puede eliminar. Su historial está protegido.","customerDeleteConfirm":"¿Seguro que quieres eliminar este cliente? Esta acción no se puede deshacer.","customerDeleteFailedPrefix":"No se ha podido eliminar el cliente: ","customerDeleteSuccess":"Cliente eliminado correctamente.","appointmentUpdateFailedPrefix":"No se ha podido actualizar la cita: ","companyPrefix":"Empresa: ","emailPrefix":"Correo: ","phonePrefix":"Teléfono: ","noCustomerSelected":"No hay ningún cliente seleccionado.","noMatchingRequests":"No se han encontrado solicitudes coincidentes.","noCustomersYet":"Todavía no hay clientes registrados.","customerFallback":"Cliente","serviceFallback":"Servicio","profileView":"Ver perfil","deleteAction":"Eliminar","requestStatusWaiting":"Solicitud marcada como pendiente de respuesta del cliente.","requestStatusNotWaiting":"La solicitud ya no está marcada como pendiente de respuesta del cliente."});
+Object.assign(extendedInterfaceTranslations.fr, {"companyLoadFailedPrefix":"Impossible de charger l’entreprise : ","responseWaitFailedPrefix":"Impossible de modifier le statut de réponse du client : ","requestsLoadFailedPrefix":"Impossible de charger les demandes : ","requestStatusUpdateFailed":"Impossible de modifier le statut de la demande.","requestStatusUpdated":"Statut de la demande mis à jour.","requestReplySaveFailed":"Impossible d’enregistrer la réponse.","requestReplyUpdated":"Réponse mise à jour.","customersLoadFailed":"Impossible de charger les clients.","customerNameRequired":"Le nom du client est obligatoire.","customerUpdated":"Client mis à jour.","comingSoon":"Cette section sera bientôt disponible.","requiredFields":"Veuillez remplir les champs obligatoires.","appointmentSaving":"Enregistrement du rendez-vous...","appointmentSaveFailedPrefix":"Impossible d’enregistrer le rendez-vous : ","appointmentSaved":"Rendez-vous enregistré.","companyNameRequired":"Le nom de l’entreprise ne peut pas être vide.","companyNameUpdated":"Nom de l’entreprise mis à jour.","signingIn":"Connexion en cours...","signInFailedPrefix":"Échec de la connexion : ","creatingAccount":"Création du compte...","confirmAccountEmail":"Consultez votre e-mail pour confirmer votre compte, puis connectez-vous.","accountCreated":"Compte créé.","creatingCompany":"Création de l’entreprise...","pleaseLogInAgain":"Veuillez vous reconnecter.","savingRequest":"Enregistrement de la demande...","requestSavedAnalyzing":"Demande enregistrée. Analyse automatique en cours...","requestSavedAnalyzed":"Demande enregistrée et analysée.","notificationsLoadFailed":"Impossible de charger toutes les notifications.","noNewNotifications":"Vous n’avez aucune nouvelle notification.","upcomingAppointmentsLoadFailed":"Impossible de charger les prochains rendez-vous.","noUpcomingAppointments":"Aucun rendez-vous à venir.","customerProfileLoadFailed":"Impossible de charger le profil du client.","customerActivityLoadFailed":"Impossible de charger toute l’activité du client.","customerRequestsCheckFailed":"Impossible de vérifier les demandes du client.","customerDeleteBlocked":"Ce client a des demandes de service et ne peut pas être supprimé. Son historique est protégé.","customerDeleteConfirm":"Voulez-vous vraiment supprimer ce client ? Cette action est irréversible.","customerDeleteFailedPrefix":"Impossible de supprimer le client : ","customerDeleteSuccess":"Client supprimé.","appointmentUpdateFailedPrefix":"Impossible de modifier le rendez-vous : ","companyPrefix":"Entreprise : ","emailPrefix":"E-mail : ","phonePrefix":"Téléphone : ","noCustomerSelected":"Aucun client sélectionné.","noMatchingRequests":"Aucune demande correspondante.","noCustomersYet":"Aucun client n’est encore enregistré.","customerFallback":"Client","serviceFallback":"Service","profileView":"Voir le profil","deleteAction":"Supprimer","requestStatusWaiting":"Demande marquée comme en attente de réponse du client.","requestStatusNotWaiting":"La demande n’est plus marquée comme en attente de réponse du client."});
+Object.assign(extendedInterfaceTranslations.it, {"companyLoadFailedPrefix":"Impossibile caricare l’azienda: ","responseWaitFailedPrefix":"Impossibile aggiornare lo stato di risposta del cliente: ","requestsLoadFailedPrefix":"Impossibile caricare le richieste: ","requestStatusUpdateFailed":"Impossibile aggiornare lo stato della richiesta.","requestStatusUpdated":"Stato della richiesta aggiornato.","requestReplySaveFailed":"Impossibile salvare la risposta.","requestReplyUpdated":"Risposta aggiornata.","customersLoadFailed":"Impossibile caricare i clienti.","customerNameRequired":"Il nome del cliente è obbligatorio.","customerUpdated":"Cliente aggiornato.","comingSoon":"Questa sezione sarà disponibile a breve.","requiredFields":"Compila i campi obbligatori.","appointmentSaving":"Salvataggio appuntamento...","appointmentSaveFailedPrefix":"Impossibile salvare l’appuntamento: ","appointmentSaved":"Appuntamento salvato.","companyNameRequired":"Il nome dell’azienda non può essere vuoto.","companyNameUpdated":"Nome dell’azienda aggiornato.","signingIn":"Accesso in corso...","signInFailedPrefix":"Accesso non riuscito: ","creatingAccount":"Creazione account...","confirmAccountEmail":"Controlla l’e-mail per confermare l’account, poi accedi.","accountCreated":"Account creato.","creatingCompany":"Creazione azienda...","pleaseLogInAgain":"Accedi di nuovo.","savingRequest":"Salvataggio richiesta...","requestSavedAnalyzing":"Richiesta salvata. Analisi automatica in corso...","requestSavedAnalyzed":"Richiesta salvata e analizzata.","notificationsLoadFailed":"Impossibile caricare tutte le notifiche.","noNewNotifications":"Non hai nuove notifiche.","upcomingAppointmentsLoadFailed":"Impossibile caricare i prossimi appuntamenti.","noUpcomingAppointments":"Nessun appuntamento in programma.","customerProfileLoadFailed":"Impossibile caricare il profilo cliente.","customerActivityLoadFailed":"Impossibile caricare tutte le attività del cliente.","customerRequestsCheckFailed":"Impossibile verificare le richieste del cliente.","customerDeleteBlocked":"Questo cliente ha richieste di servizio e non può essere eliminato. La sua cronologia è protetta.","customerDeleteConfirm":"Vuoi davvero eliminare questo cliente? L’azione è irreversibile.","customerDeleteFailedPrefix":"Impossibile eliminare il cliente: ","customerDeleteSuccess":"Cliente eliminato.","appointmentUpdateFailedPrefix":"Impossibile aggiornare l’appuntamento: ","companyPrefix":"Azienda: ","emailPrefix":"E-mail: ","phonePrefix":"Telefono: ","noCustomerSelected":"Nessun cliente selezionato.","noMatchingRequests":"Nessuna richiesta corrispondente.","noCustomersYet":"Non ci sono ancora clienti registrati.","customerFallback":"Cliente","serviceFallback":"Servizio","profileView":"Visualizza profilo","deleteAction":"Elimina","requestStatusWaiting":"Richiesta contrassegnata in attesa di risposta del cliente.","requestStatusNotWaiting":"La richiesta non è più in attesa di risposta del cliente."});
+Object.assign(extendedInterfaceTranslations.de, {"companyLoadFailedPrefix":"Unternehmen konnte nicht geladen werden: ","responseWaitFailedPrefix":"Kundenantwortstatus konnte nicht aktualisiert werden: ","requestsLoadFailedPrefix":"Anfragen konnten nicht geladen werden: ","requestStatusUpdateFailed":"Anfragestatus konnte nicht aktualisiert werden.","requestStatusUpdated":"Anfragestatus erfolgreich aktualisiert.","requestReplySaveFailed":"Antwort konnte nicht gespeichert werden.","requestReplyUpdated":"Antwort aktualisiert.","customersLoadFailed":"Kunden konnten nicht geladen werden.","customerNameRequired":"Der Kundenname ist erforderlich.","customerUpdated":"Kunde erfolgreich aktualisiert.","comingSoon":"Dieser Bereich ist bald verfügbar.","requiredFields":"Bitte füllen Sie alle Pflichtfelder aus.","appointmentSaving":"Termin wird gespeichert...","appointmentSaveFailedPrefix":"Termin konnte nicht gespeichert werden: ","appointmentSaved":"Termin erfolgreich gespeichert.","companyNameRequired":"Der Unternehmensname darf nicht leer sein.","companyNameUpdated":"Unternehmensname aktualisiert.","signingIn":"Anmeldung läuft...","signInFailedPrefix":"Anmeldung fehlgeschlagen: ","creatingAccount":"Konto wird erstellt...","confirmAccountEmail":"Bitte bestätigen Sie Ihr Konto über Ihre E-Mail und melden Sie sich anschließend an.","accountCreated":"Konto erstellt.","creatingCompany":"Unternehmen wird erstellt...","pleaseLogInAgain":"Bitte melden Sie sich erneut an.","savingRequest":"Anfrage wird gespeichert...","requestSavedAnalyzing":"Anfrage gespeichert. Automatische Analyse läuft...","requestSavedAnalyzed":"Anfrage gespeichert und analysiert.","notificationsLoadFailed":"Alle Benachrichtigungen konnten nicht geladen werden.","noNewNotifications":"Sie haben keine neuen Benachrichtigungen.","upcomingAppointmentsLoadFailed":"Bevorstehende Termine konnten nicht geladen werden.","noUpcomingAppointments":"Keine bevorstehenden Termine.","customerProfileLoadFailed":"Kundenprofil konnte nicht geladen werden.","customerActivityLoadFailed":"Kundenaktivitäten konnten nicht vollständig geladen werden.","customerRequestsCheckFailed":"Kundenanfragen konnten nicht überprüft werden.","customerDeleteBlocked":"Dieser Kunde hat Serviceanfragen und kann nicht gelöscht werden. Der Verlauf bleibt geschützt.","customerDeleteConfirm":"Möchten Sie diesen Kunden wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.","customerDeleteFailedPrefix":"Kunde konnte nicht gelöscht werden: ","customerDeleteSuccess":"Kunde erfolgreich gelöscht.","appointmentUpdateFailedPrefix":"Termin konnte nicht aktualisiert werden: ","companyPrefix":"Unternehmen: ","emailPrefix":"E-Mail: ","phonePrefix":"Telefon: ","noCustomerSelected":"Kein Kunde ausgewählt.","noMatchingRequests":"Keine passenden Anfragen gefunden.","noCustomersYet":"Noch keine Kunden registriert.","customerFallback":"Kunde","serviceFallback":"Service","profileView":"Profil anzeigen","deleteAction":"Löschen","requestStatusWaiting":"Anfrage als wartend auf Kundenantwort markiert.","requestStatusNotWaiting":"Anfrage wartet nicht mehr auf eine Kundenantwort."});
+
+Object.assign(extendedInterfaceTranslations.en, {"companySaveFailedPrefix":"Could not save changes: ","authErrorPrefix":"Authentication failed: ","companyCreateFailedPrefix":"Could not create company: ","customerCreateFailedPrefix":"Could not create customer: ","followUpsLoadFailedPrefix":"Could not load follow-up requests: ","noServiceRequestsYet":"No service requests yet.","noAppointmentsYet":"No appointments yet.","noCustomersRegistered":"No customers registered yet.","refreshing":"Refreshing...","refreshInsights":"Refresh insights","refreshFollowUps":"Refresh follow-ups","refreshReminders":"Refresh reminders","aiConnectionFailed":"Could not connect to AUTONOMIQ AI. Check the console for details.","aiConnectionSuccess":"AUTONOMIQ AI connection successful.","analysisSuccess":"Request analyzed successfully."});
+Object.assign(extendedInterfaceTranslations.es, {"companySaveFailedPrefix":"No se han podido guardar los cambios: ","authErrorPrefix":"Error de autenticación: ","companyCreateFailedPrefix":"No se ha podido crear la empresa: ","customerCreateFailedPrefix":"No se ha podido crear el cliente: ","followUpsLoadFailedPrefix":"No se han podido cargar las solicitudes de seguimiento: ","noServiceRequestsYet":"Todavía no hay solicitudes de servicio.","noAppointmentsYet":"Todavía no hay citas.","noCustomersRegistered":"Todavía no hay clientes registrados.","refreshing":"Actualizando...","refreshInsights":"Actualizar análisis","refreshFollowUps":"Actualizar seguimientos","refreshReminders":"Actualizar recordatorios","aiConnectionFailed":"No se ha podido conectar con AUTONOMIQ AI. Consulta la consola para ver los detalles.","aiConnectionSuccess":"Conexión con AUTONOMIQ AI correcta.","analysisSuccess":"Solicitud analizada correctamente."});
+Object.assign(extendedInterfaceTranslations.fr, {"companySaveFailedPrefix":"Impossible d’enregistrer les modifications : ","authErrorPrefix":"Erreur d’authentification : ","companyCreateFailedPrefix":"Impossible de créer l’entreprise : ","customerCreateFailedPrefix":"Impossible de créer le client : ","followUpsLoadFailedPrefix":"Impossible de charger les demandes de suivi : ","noServiceRequestsYet":"Aucune demande de service pour le moment.","noAppointmentsYet":"Aucun rendez-vous pour le moment.","noCustomersRegistered":"Aucun client n’est encore enregistré.","refreshing":"Actualisation...","refreshInsights":"Actualiser les analyses","refreshFollowUps":"Actualiser les suivis","refreshReminders":"Actualiser les rappels","aiConnectionFailed":"Impossible de se connecter à AUTONOMIQ AI. Consultez la console pour plus de détails.","aiConnectionSuccess":"Connexion à AUTONOMIQ AI réussie.","analysisSuccess":"Demande analysée avec succès."});
+Object.assign(extendedInterfaceTranslations.it, {"companySaveFailedPrefix":"Impossibile salvare le modifiche: ","authErrorPrefix":"Errore di autenticazione: ","companyCreateFailedPrefix":"Impossibile creare l’azienda: ","customerCreateFailedPrefix":"Impossibile creare il cliente: ","followUpsLoadFailedPrefix":"Impossibile caricare le richieste di follow-up: ","noServiceRequestsYet":"Nessuna richiesta di servizio al momento.","noAppointmentsYet":"Nessun appuntamento al momento.","noCustomersRegistered":"Non ci sono ancora clienti registrati.","refreshing":"Aggiornamento...","refreshInsights":"Aggiorna analisi","refreshFollowUps":"Aggiorna follow-up","refreshReminders":"Aggiorna promemoria","aiConnectionFailed":"Impossibile connettersi ad AUTONOMIQ AI. Consulta la console per i dettagli.","aiConnectionSuccess":"Connessione ad AUTONOMIQ AI riuscita.","analysisSuccess":"Richiesta analizzata correttamente."});
+Object.assign(extendedInterfaceTranslations.de, {"companySaveFailedPrefix":"Änderungen konnten nicht gespeichert werden: ","authErrorPrefix":"Authentifizierungsfehler: ","companyCreateFailedPrefix":"Unternehmen konnte nicht erstellt werden: ","customerCreateFailedPrefix":"Kunde konnte nicht erstellt werden: ","followUpsLoadFailedPrefix":"Nachfassanfragen konnten nicht geladen werden: ","noServiceRequestsYet":"Noch keine Serviceanfragen vorhanden.","noAppointmentsYet":"Noch keine Termine vorhanden.","noCustomersRegistered":"Noch keine Kunden registriert.","refreshing":"Wird aktualisiert...","refreshInsights":"Einblicke aktualisieren","refreshFollowUps":"Nachfassaktionen aktualisieren","refreshReminders":"Erinnerungen aktualisieren","aiConnectionFailed":"Verbindung zu AUTONOMIQ AI nicht möglich. Details finden Sie in der Konsole.","aiConnectionSuccess":"AUTONOMIQ AI-Verbindung erfolgreich.","analysisSuccess":"Anfrage erfolgreich analysiert."});
+
+Object.assign(extendedInterfaceTranslations.en, {"requestSaveFailedPrefix":"Could not save request: ","accountCreateFailedPrefix":"Could not create account: "});
+Object.assign(extendedInterfaceTranslations.es, {"requestSaveFailedPrefix":"No se ha podido guardar la solicitud: ","accountCreateFailedPrefix":"No se ha podido crear la cuenta: "});
+Object.assign(extendedInterfaceTranslations.fr, {"requestSaveFailedPrefix":"Impossible d’enregistrer la demande : ","accountCreateFailedPrefix":"Impossible de créer le compte : "});
+Object.assign(extendedInterfaceTranslations.it, {"requestSaveFailedPrefix":"Impossibile salvare la richiesta: ","accountCreateFailedPrefix":"Impossibile creare l’account: "});
+Object.assign(extendedInterfaceTranslations.de, {"requestSaveFailedPrefix":"Anfrage konnte nicht gespeichert werden: ","accountCreateFailedPrefix":"Konto konnte nicht erstellt werden: "});
+
+Object.assign(extendedInterfaceTranslations.en, {"languageSaveFailedPrefix":"Language changed on this device, but could not be saved to your account: ","requestWaitingForCustomer":"Request marked as waiting for customer.","customerReminderRemoved":"Customer response reminder removed.","requestSavedAnalysisFailed":"Request saved, but automatic analysis failed. You can analyze it manually."});
+Object.assign(extendedInterfaceTranslations.es, {"languageSaveFailedPrefix":"El idioma ha cambiado en este dispositivo, pero no se ha podido guardar en tu cuenta: ","requestWaitingForCustomer":"La solicitud se ha marcado como pendiente de respuesta del cliente.","customerReminderRemoved":"Se ha eliminado el recordatorio de respuesta del cliente.","requestSavedAnalysisFailed":"La solicitud se ha guardado, pero el análisis automático ha fallado. Puedes analizarla manualmente."});
+Object.assign(extendedInterfaceTranslations.fr, {"languageSaveFailedPrefix":"La langue a changé sur cet appareil, mais n’a pas pu être enregistrée dans votre compte : ","requestWaitingForCustomer":"La demande est marquée comme en attente de réponse du client.","customerReminderRemoved":"Le rappel de réponse du client a été supprimé.","requestSavedAnalysisFailed":"La demande a été enregistrée, mais l’analyse automatique a échoué. Vous pouvez l’analyser manuellement."});
+Object.assign(extendedInterfaceTranslations.it, {"languageSaveFailedPrefix":"La lingua è stata modificata su questo dispositivo, ma non è stato possibile salvarla nel tuo account: ","requestWaitingForCustomer":"La richiesta è stata contrassegnata come in attesa di risposta del cliente.","customerReminderRemoved":"Il promemoria di risposta del cliente è stato rimosso.","requestSavedAnalysisFailed":"La richiesta è stata salvata, ma l’analisi automatica non è riuscita. Puoi analizzarla manualmente."});
+Object.assign(extendedInterfaceTranslations.de, {"languageSaveFailedPrefix":"Die Sprache wurde auf diesem Gerät geändert, konnte aber nicht in Ihrem Konto gespeichert werden: ","requestWaitingForCustomer":"Anfrage als wartend auf Kundenantwort markiert.","customerReminderRemoved":"Die Erinnerung an die Kundenantwort wurde entfernt.","requestSavedAnalysisFailed":"Anfrage gespeichert, aber die automatische Analyse ist fehlgeschlagen. Sie können sie manuell analysieren."});
+
+Object.assign(extendedInterfaceTranslations.en, {"analysisFailedWithDetailPrefix":"Analysis failed: ","analysisFailedSuffix":". You can retry.","analysisFailedRetry":"Analysis failed. You can retry."});
+Object.assign(extendedInterfaceTranslations.es, {"analysisFailedWithDetailPrefix":"El análisis ha fallado: ","analysisFailedSuffix":". Puedes volver a intentarlo.","analysisFailedRetry":"El análisis ha fallado. Puedes volver a intentarlo."});
+Object.assign(extendedInterfaceTranslations.fr, {"analysisFailedWithDetailPrefix":"L’analyse a échoué : ","analysisFailedSuffix":". Vous pouvez réessayer.","analysisFailedRetry":"L’analyse a échoué. Vous pouvez réessayer."});
+Object.assign(extendedInterfaceTranslations.it, {"analysisFailedWithDetailPrefix":"Analisi non riuscita: ","analysisFailedSuffix":". Puoi riprovare.","analysisFailedRetry":"Analisi non riuscita. Puoi riprovare."});
+Object.assign(extendedInterfaceTranslations.de, {"analysisFailedWithDetailPrefix":"Analyse fehlgeschlagen: ","analysisFailedSuffix":". Sie können es erneut versuchen.","analysisFailedRetry":"Analyse fehlgeschlagen. Sie können es erneut versuchen."});
+
+Object.assign(extendedInterfaceTranslations.en, {"notificationFollowUpOverduePrefix":"Follow-up overdue: ","notificationWaitingCustomerPrefix":"Waiting for customer: ","notificationUpcomingAppointmentPrefix":"Upcoming appointment: "});
+Object.assign(extendedInterfaceTranslations.es, {"notificationFollowUpOverduePrefix":"Seguimiento atrasado: ","notificationWaitingCustomerPrefix":"Pendiente de respuesta del cliente: ","notificationUpcomingAppointmentPrefix":"Próxima cita: "});
+Object.assign(extendedInterfaceTranslations.fr, {"notificationFollowUpOverduePrefix":"Suivi en retard : ","notificationWaitingCustomerPrefix":"En attente du client : ","notificationUpcomingAppointmentPrefix":"Prochain rendez-vous : "});
+Object.assign(extendedInterfaceTranslations.it, {"notificationFollowUpOverduePrefix":"Follow-up in ritardo: ","notificationWaitingCustomerPrefix":"In attesa del cliente: ","notificationUpcomingAppointmentPrefix":"Prossimo appuntamento: "});
+Object.assign(extendedInterfaceTranslations.de, {"notificationFollowUpOverduePrefix":"Überfällige Nachverfolgung: ","notificationWaitingCustomerPrefix":"Wartet auf Kundenantwort: ","notificationUpcomingAppointmentPrefix":"Bevorstehender Termin: "});
+
+Object.assign(extendedInterfaceTranslations.en, {"scheduled":"Scheduled"});
+Object.assign(extendedInterfaceTranslations.es, {"scheduled":"Programada"});
+Object.assign(extendedInterfaceTranslations.fr, {"scheduled":"Planifié"});
+Object.assign(extendedInterfaceTranslations.it, {"scheduled":"Programmato"});
+Object.assign(extendedInterfaceTranslations.de, {"scheduled":"Geplant"});
+
+const finalViewTranslations={"en":{"automationsTitle":"Automations","automationsSubtitle":"Automate and monitor your business workflows.","pendingFollowUp":"Pending request follow-up","pendingFollowUpHelp":"Automatically identify pending requests that have been waiting for more than 48 hours.","requestsNeedingFollowUp":"Requests needing follow-up","refreshFollowUps":"Refresh follow-ups","loadingFollowUps":"Loading follow-up requests...","customerResponseReminders":"Customer response reminders","waitingCustomerHelp":"Requests currently waiting for a customer response.","waitingForCustomer":"Waiting for customer","refreshReminders":"Refresh reminders","loadingReminders":"Loading customer reminders...","calendarTitle":"Calendar","calendarSubtitle":"Manage appointments, technical visits and scheduled jobs.","createAppointment":"Create appointment","appointmentTitleLabel":"Appointment title","appointmentTitlePlaceholder":"e.g. Plumbing inspection","noCustomerSelected":"No customer selected","dateAndTime":"Date and time","description":"Description","appointmentDescriptionPlaceholder":"Appointment details","saveAppointment":"Save appointment","upcomingAppointments":"Upcoming appointments","loadingAppointments":"Loading appointments...","analyticsTitle":"Business Analytics","analyticsSubtitle":"Understand your business performance.","pendingRequests":"Pending requests","completedRequests":"Completed requests","requestsByPriority":"Requests by priority","loadingAnalytics":"Loading analytics...","requestsByService":"Requests by service"},"es":{"automationsTitle":"Automatizaciones","automationsSubtitle":"Automatiza y supervisa los procesos de tu empresa.","pendingFollowUp":"Seguimiento de solicitudes pendientes","pendingFollowUpHelp":"Identifica automáticamente las solicitudes pendientes que llevan más de 48 horas esperando.","requestsNeedingFollowUp":"Solicitudes que requieren seguimiento","refreshFollowUps":"Actualizar seguimientos","loadingFollowUps":"Cargando solicitudes pendientes de seguimiento...","customerResponseReminders":"Recordatorios de respuesta del cliente","waitingCustomerHelp":"Solicitudes que están esperando actualmente una respuesta del cliente.","waitingForCustomer":"En espera del cliente","refreshReminders":"Actualizar recordatorios","loadingReminders":"Cargando recordatorios de clientes...","calendarTitle":"Calendario","calendarSubtitle":"Gestiona citas, visitas técnicas y trabajos programados.","createAppointment":"Crear cita","appointmentTitleLabel":"Título de la cita","appointmentTitlePlaceholder":"Ej.: revisión de fontanería","noCustomerSelected":"Ningún cliente seleccionado","dateAndTime":"Fecha y hora","description":"Descripción","appointmentDescriptionPlaceholder":"Detalles de la cita","saveAppointment":"Guardar cita","upcomingAppointments":"Próximas citas","loadingAppointments":"Cargando citas...","analyticsTitle":"Analítica empresarial","analyticsSubtitle":"Comprueba el rendimiento de tu empresa.","pendingRequests":"Solicitudes pendientes","completedRequests":"Solicitudes completadas","requestsByPriority":"Solicitudes por prioridad","loadingAnalytics":"Cargando analítica...","requestsByService":"Solicitudes por servicio"},"fr":{"automationsTitle":"Automatisations","automationsSubtitle":"Automatisez et suivez les processus de votre entreprise.","pendingFollowUp":"Suivi des demandes en attente","pendingFollowUpHelp":"Repérez automatiquement les demandes en attente depuis plus de 48 heures.","requestsNeedingFollowUp":"Demandes nécessitant un suivi","refreshFollowUps":"Actualiser les suivis","loadingFollowUps":"Chargement des demandes à suivre...","customerResponseReminders":"Rappels de réponse client","waitingCustomerHelp":"Demandes en attente d’une réponse du client.","waitingForCustomer":"En attente du client","refreshReminders":"Actualiser les rappels","loadingReminders":"Chargement des rappels clients...","calendarTitle":"Calendrier","calendarSubtitle":"Gérez les rendez-vous, les visites techniques et les interventions planifiées.","createAppointment":"Créer un rendez-vous","appointmentTitleLabel":"Titre du rendez-vous","appointmentTitlePlaceholder":"Ex. : inspection de plomberie","noCustomerSelected":"Aucun client sélectionné","dateAndTime":"Date et heure","description":"Description","appointmentDescriptionPlaceholder":"Détails du rendez-vous","saveAppointment":"Enregistrer le rendez-vous","upcomingAppointments":"Prochains rendez-vous","loadingAppointments":"Chargement des rendez-vous...","analyticsTitle":"Analyses de l’entreprise","analyticsSubtitle":"Suivez les performances de votre entreprise.","pendingRequests":"Demandes en attente","completedRequests":"Demandes terminées","requestsByPriority":"Demandes par priorité","loadingAnalytics":"Chargement des analyses...","requestsByService":"Demandes par service"},"it":{"automationsTitle":"Automazioni","automationsSubtitle":"Automatizza e monitora i flussi di lavoro aziendali.","pendingFollowUp":"Follow-up delle richieste in sospeso","pendingFollowUpHelp":"Individua automaticamente le richieste in sospeso da più di 48 ore.","requestsNeedingFollowUp":"Richieste che richiedono un follow-up","refreshFollowUps":"Aggiorna follow-up","loadingFollowUps":"Caricamento delle richieste da seguire...","customerResponseReminders":"Promemoria di risposta del cliente","waitingCustomerHelp":"Richieste attualmente in attesa di una risposta del cliente.","waitingForCustomer":"In attesa del cliente","refreshReminders":"Aggiorna promemoria","loadingReminders":"Caricamento dei promemoria clienti...","calendarTitle":"Calendario","calendarSubtitle":"Gestisci appuntamenti, visite tecniche e lavori programmati.","createAppointment":"Crea appuntamento","appointmentTitleLabel":"Titolo dell’appuntamento","appointmentTitlePlaceholder":"Es.: controllo idraulico","noCustomerSelected":"Nessun cliente selezionato","dateAndTime":"Data e ora","description":"Descrizione","appointmentDescriptionPlaceholder":"Dettagli dell’appuntamento","saveAppointment":"Salva appuntamento","upcomingAppointments":"Prossimi appuntamenti","loadingAppointments":"Caricamento appuntamenti...","analyticsTitle":"Analisi aziendale","analyticsSubtitle":"Monitora le prestazioni della tua azienda.","pendingRequests":"Richieste in sospeso","completedRequests":"Richieste completate","requestsByPriority":"Richieste per priorità","loadingAnalytics":"Caricamento analisi...","requestsByService":"Richieste per servizio"},"de":{"automationsTitle":"Automatisierungen","automationsSubtitle":"Automatisieren und überwachen Sie Ihre Geschäftsabläufe.","pendingFollowUp":"Nachverfolgung ausstehender Anfragen","pendingFollowUpHelp":"Erkennen Sie automatisch ausstehende Anfragen, die länger als 48 Stunden warten.","requestsNeedingFollowUp":"Anfragen mit Nachverfolgungsbedarf","refreshFollowUps":"Nachverfolgung aktualisieren","loadingFollowUps":"Anfragen werden geladen...","customerResponseReminders":"Erinnerungen an Kundenantworten","waitingCustomerHelp":"Anfragen, die derzeit auf eine Antwort des Kunden warten.","waitingForCustomer":"Wartet auf Kunden","refreshReminders":"Erinnerungen aktualisieren","loadingReminders":"Kundenerinnerungen werden geladen...","calendarTitle":"Kalender","calendarSubtitle":"Verwalten Sie Termine, technische Besuche und geplante Arbeiten.","createAppointment":"Termin erstellen","appointmentTitleLabel":"Termintitel","appointmentTitlePlaceholder":"z. B. Sanitärinspektion","noCustomerSelected":"Kein Kunde ausgewählt","dateAndTime":"Datum und Uhrzeit","description":"Beschreibung","appointmentDescriptionPlaceholder":"Termindetails","saveAppointment":"Termin speichern","upcomingAppointments":"Bevorstehende Termine","loadingAppointments":"Termine werden geladen...","analyticsTitle":"Unternehmensanalysen","analyticsSubtitle":"Behalten Sie die Unternehmensleistung im Blick.","pendingRequests":"Ausstehende Anfragen","completedRequests":"Abgeschlossene Anfragen","requestsByPriority":"Anfragen nach Priorität","loadingAnalytics":"Analysen werden geladen...","requestsByService":"Anfragen nach Service"}};
+Object.keys(finalViewTranslations).forEach(language => Object.assign(finalViewTranslations[language], {"en":{"unknownCustomer":"Unknown customer","servicePrefix":"Service: ","createdPrefix":"Created: ","markFollowUpDone":"Mark follow-up as completed","saving":"Saving...","noOldPending":"No pending requests older than 48 hours.","noCustomerReplies":"No requests waiting for a customer response.","couldNotLoadFollowUps":"Could not load follow-up requests: ","couldNotLoadReminders":"Could not load reminders: ","noCustomerAssigned":"Not assigned","datePrefix":"Date: ","customerPrefix":"Customer: ","statusPrefix":"Status: ","noDescription":"No description","noAppointments":"No appointments scheduled yet.","complete":"Complete","cancel":"Cancel","confirmCancelAppointment":"Are you sure you want to cancel this appointment?","couldNotLoadAppointments":"Could not load appointments: ","couldNotLoadAnalytics":"Could not load analytics.","noData":"No data","notAnalyzedValue":"Not analyzed","other":"Other","noMatchingRequests":"No matching requests found.","analyzeAgain":"Analyze again","analyzeWithAI":"Analyze with AI","analyzing":"Analyzing...","retryAnalysis":"Retry analysis","analysisFailed":"Analysis failed","youCanRetry":"You can retry.","analysisSuccess":"Request analyzed successfully.","aiConnectionError":"Could not connect to the AI service. Check your connection and retry.","editReply":"Edit reply","editSuggestedReply":"Edit suggested reply:","copyReply":"Copy reply","noReplyToCopy":"There is no reply to copy.","replyCopied":"Reply copied successfully.","edit":"Edit","openInRequests":"Open in Requests","originalRequest":"Original request: ","noOriginalDescription":"No original description available","noAISummary":"No AI summary available","markFollowUpDoneAI":"Mark follow-up as completed","updatedJustNow":"Updated just now. These are recommendations based on the current request records.","noRequestsYet":"No requests available yet.","dataUnavailable":"Data unavailable."},"es":{"unknownCustomer":"Cliente desconocido","servicePrefix":"Servicio: ","createdPrefix":"Creada: ","markFollowUpDone":"Marcar seguimiento como completado","saving":"Guardando...","noOldPending":"No hay solicitudes pendientes de más de 48 horas.","noCustomerReplies":"No hay solicitudes esperando respuesta del cliente.","couldNotLoadFollowUps":"No se pudieron cargar los seguimientos: ","couldNotLoadReminders":"No se pudieron cargar los recordatorios: ","noCustomerAssigned":"Sin asignar","datePrefix":"Fecha: ","customerPrefix":"Cliente: ","statusPrefix":"Estado: ","noDescription":"Sin descripción","noAppointments":"Todavía no hay citas programadas.","complete":"Completar","cancel":"Cancelar","confirmCancelAppointment":"¿Seguro que quieres cancelar esta cita?","couldNotLoadAppointments":"No se pudieron cargar las citas: ","couldNotLoadAnalytics":"No se pudieron cargar las analíticas.","noData":"Sin datos","notAnalyzedValue":"Sin analizar","other":"Otros","noMatchingRequests":"No se han encontrado solicitudes coincidentes.","analyzeAgain":"Analizar de nuevo","analyzeWithAI":"Analizar con IA","analyzing":"Analizando...","retryAnalysis":"Reintentar análisis","analysisFailed":"El análisis ha fallado","youCanRetry":"Puedes volver a intentarlo.","analysisSuccess":"Solicitud analizada correctamente.","aiConnectionError":"No se pudo conectar con el servicio de IA. Comprueba tu conexión e inténtalo de nuevo.","editReply":"Editar respuesta","editSuggestedReply":"Editar respuesta sugerida:","copyReply":"Copiar respuesta","noReplyToCopy":"No hay ninguna respuesta para copiar.","replyCopied":"Respuesta copiada correctamente.","edit":"Editar","openInRequests":"Abrir en Solicitudes","originalRequest":"Solicitud original: ","noOriginalDescription":"No hay descripción original disponible","noAISummary":"No hay resumen de IA disponible","markFollowUpDoneAI":"Marcar seguimiento como completado","updatedJustNow":"Actualizado ahora. Estas recomendaciones se basan en las solicitudes actuales.","noRequestsYet":"Todavía no hay solicitudes.","dataUnavailable":"Datos no disponibles."},"fr":{"unknownCustomer":"Client inconnu","servicePrefix":"Service : ","createdPrefix":"Créée : ","markFollowUpDone":"Marquer le suivi comme terminé","saving":"Enregistrement...","noOldPending":"Aucune demande en attente depuis plus de 48 heures.","noCustomerReplies":"Aucune demande en attente d’une réponse du client.","couldNotLoadFollowUps":"Impossible de charger les suivis : ","couldNotLoadReminders":"Impossible de charger les rappels : ","noCustomerAssigned":"Non attribué","datePrefix":"Date : ","customerPrefix":"Client : ","statusPrefix":"Statut : ","noDescription":"Aucune description","noAppointments":"Aucun rendez-vous prévu.","complete":"Terminer","cancel":"Annuler","confirmCancelAppointment":"Voulez-vous vraiment annuler ce rendez-vous ?","couldNotLoadAppointments":"Impossible de charger les rendez-vous : ","couldNotLoadAnalytics":"Impossible de charger les analyses.","noData":"Aucune donnée","notAnalyzedValue":"Non analysé","other":"Autre","noMatchingRequests":"Aucune demande correspondante.","analyzeAgain":"Analyser à nouveau","analyzeWithAI":"Analyser avec l’IA","analyzing":"Analyse en cours...","retryAnalysis":"Réessayer l’analyse","analysisFailed":"Échec de l’analyse","youCanRetry":"Vous pouvez réessayer.","analysisSuccess":"Demande analysée avec succès.","aiConnectionError":"Impossible de se connecter au service IA. Vérifiez votre connexion et réessayez.","editReply":"Modifier la réponse","editSuggestedReply":"Modifier la réponse suggérée :","copyReply":"Copier la réponse","noReplyToCopy":"Aucune réponse à copier.","replyCopied":"Réponse copiée.","edit":"Modifier","openInRequests":"Ouvrir les demandes","originalRequest":"Demande initiale : ","noOriginalDescription":"Aucune description initiale disponible","noAISummary":"Aucun résumé IA disponible","markFollowUpDoneAI":"Marquer le suivi comme terminé","updatedJustNow":"Mis à jour. Recommandations fondées sur les demandes actuelles.","noRequestsYet":"Aucune demande disponible.","dataUnavailable":"Données indisponibles."},"it":{"unknownCustomer":"Cliente sconosciuto","servicePrefix":"Servizio: ","createdPrefix":"Creata: ","markFollowUpDone":"Segna follow-up come completato","saving":"Salvataggio...","noOldPending":"Nessuna richiesta in sospeso da oltre 48 ore.","noCustomerReplies":"Nessuna richiesta in attesa di risposta dal cliente.","couldNotLoadFollowUps":"Impossibile caricare i follow-up: ","couldNotLoadReminders":"Impossibile caricare i promemoria: ","noCustomerAssigned":"Non assegnato","datePrefix":"Data: ","customerPrefix":"Cliente: ","statusPrefix":"Stato: ","noDescription":"Nessuna descrizione","noAppointments":"Nessun appuntamento programmato.","complete":"Completa","cancel":"Annulla","confirmCancelAppointment":"Vuoi davvero annullare questo appuntamento?","couldNotLoadAppointments":"Impossibile caricare gli appuntamenti: ","couldNotLoadAnalytics":"Impossibile caricare le analisi.","noData":"Nessun dato","notAnalyzedValue":"Non analizzato","other":"Altro","noMatchingRequests":"Nessuna richiesta corrispondente.","analyzeAgain":"Analizza di nuovo","analyzeWithAI":"Analizza con IA","analyzing":"Analisi in corso...","retryAnalysis":"Riprova analisi","analysisFailed":"Analisi non riuscita","youCanRetry":"Puoi riprovare.","analysisSuccess":"Richiesta analizzata correttamente.","aiConnectionError":"Impossibile connettersi al servizio IA. Controlla la connessione e riprova.","editReply":"Modifica risposta","editSuggestedReply":"Modifica risposta suggerita:","copyReply":"Copia risposta","noReplyToCopy":"Nessuna risposta da copiare.","replyCopied":"Risposta copiata correttamente.","edit":"Modifica","openInRequests":"Apri richieste","originalRequest":"Richiesta originale: ","noOriginalDescription":"Nessuna descrizione originale disponibile","noAISummary":"Nessun riepilogo IA disponibile","markFollowUpDoneAI":"Segna follow-up come completato","updatedJustNow":"Aggiornato. Suggerimenti basati sulle richieste attuali.","noRequestsYet":"Nessuna richiesta disponibile.","dataUnavailable":"Dati non disponibili."},"de":{"unknownCustomer":"Unbekannter Kunde","servicePrefix":"Service: ","createdPrefix":"Erstellt: ","markFollowUpDone":"Nachverfolgung abschließen","saving":"Wird gespeichert...","noOldPending":"Keine offenen Anfragen älter als 48 Stunden.","noCustomerReplies":"Keine Anfragen warten auf eine Kundenantwort.","couldNotLoadFollowUps":"Nachverfolgung konnte nicht geladen werden: ","couldNotLoadReminders":"Erinnerungen konnten nicht geladen werden: ","noCustomerAssigned":"Nicht zugewiesen","datePrefix":"Datum: ","customerPrefix":"Kunde: ","statusPrefix":"Status: ","noDescription":"Keine Beschreibung","noAppointments":"Keine Termine geplant.","complete":"Abschließen","cancel":"Abbrechen","confirmCancelAppointment":"Möchten Sie diesen Termin wirklich absagen?","couldNotLoadAppointments":"Termine konnten nicht geladen werden: ","couldNotLoadAnalytics":"Analysen konnten nicht geladen werden.","noData":"Keine Daten","notAnalyzedValue":"Nicht analysiert","other":"Sonstiges","noMatchingRequests":"Keine passenden Anfragen gefunden.","analyzeAgain":"Erneut analysieren","analyzeWithAI":"Mit KI analysieren","analyzing":"Analyse läuft...","retryAnalysis":"Analyse wiederholen","analysisFailed":"Analyse fehlgeschlagen","youCanRetry":"Sie können es erneut versuchen.","analysisSuccess":"Anfrage erfolgreich analysiert.","aiConnectionError":"Verbindung zum KI-Dienst nicht möglich. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.","editReply":"Antwort bearbeiten","editSuggestedReply":"Vorgeschlagene Antwort bearbeiten:","copyReply":"Antwort kopieren","noReplyToCopy":"Keine Antwort zum Kopieren vorhanden.","replyCopied":"Antwort erfolgreich kopiert.","edit":"Bearbeiten","openInRequests":"Anfragen öffnen","originalRequest":"Ursprüngliche Anfrage: ","noOriginalDescription":"Keine ursprüngliche Beschreibung verfügbar","noAISummary":"Keine KI-Zusammenfassung verfügbar","markFollowUpDoneAI":"Nachverfolgung abschließen","updatedJustNow":"Aktualisiert. Empfehlungen basieren auf den aktuellen Anfragen.","noRequestsYet":"Keine Anfragen vorhanden.","dataUnavailable":"Daten nicht verfügbar."}}[language]));
+Object.keys(finalViewTranslations).forEach(language => Object.assign(finalViewTranslations[language], {"en":{"aiManagerSubtitle":"A practical overview of requests that may need attention. Recommendations are decision-support signals; review each request before acting.","priorityAttentionHelp":"Requests marked high priority by the AI. Check the original details before deciding what to do.","followUpRecommendationsHelp":"Pending requests older than 48 hours.","requestsToReviewHelp":"Open requests are possible commercial opportunities, not confirmed leads or sales.","refreshInsights":"Refresh insights"},"es":{"aiManagerSubtitle":"Resumen de las solicitudes que pueden necesitar atención. Las recomendaciones son orientativas; revisa cada solicitud antes de actuar.","priorityAttentionHelp":"Solicitudes marcadas con prioridad alta por la IA. Comprueba los detalles originales antes de decidir.","followUpRecommendationsHelp":"Solicitudes pendientes desde hace más de 48 horas.","requestsToReviewHelp":"Las solicitudes abiertas pueden representar oportunidades comerciales, pero no son clientes potenciales ni ventas confirmadas.","refreshInsights":"Actualizar recomendaciones"},"fr":{"aiManagerSubtitle":"Vue d’ensemble des demandes nécessitant éventuellement une attention. Les recommandations sont indicatives ; vérifiez chaque demande avant d’agir.","priorityAttentionHelp":"Demandes classées prioritaires par l’IA. Vérifiez les détails d’origine avant de décider.","followUpRecommendationsHelp":"Demandes en attente depuis plus de 48 heures.","requestsToReviewHelp":"Les demandes ouvertes peuvent représenter des opportunités commerciales, mais ne sont pas des prospects ou des ventes confirmés.","refreshInsights":"Actualiser les analyses"},"it":{"aiManagerSubtitle":"Panoramica delle richieste che potrebbero richiedere attenzione. I suggerimenti sono indicativi; controlla ogni richiesta prima di agire.","priorityAttentionHelp":"Richieste contrassegnate come priorità alta dall’IA. Controlla i dettagli originali prima di decidere.","followUpRecommendationsHelp":"Richieste in sospeso da oltre 48 ore.","requestsToReviewHelp":"Le richieste aperte possono rappresentare opportunità commerciali, ma non sono contatti o vendite confermati.","refreshInsights":"Aggiorna analisi"},"de":{"aiManagerSubtitle":"Überblick über Anfragen, die Aufmerksamkeit benötigen könnten. Empfehlungen dienen als Orientierung; prüfen Sie jede Anfrage vor einer Handlung.","priorityAttentionHelp":"Von der KI als dringend eingestufte Anfragen. Prüfen Sie die ursprünglichen Angaben, bevor Sie entscheiden.","followUpRecommendationsHelp":"Anfragen, die seit mehr als 48 Stunden offen sind.","requestsToReviewHelp":"Offene Anfragen können Geschäftsmöglichkeiten darstellen, sind jedoch keine bestätigten Leads oder Verkäufe.","refreshInsights":"Einblicke aktualisieren"}}[language]));
+function tr(key, fallback) { return interfaceTranslations[currentInterfaceLanguage]?.[key] || extendedInterfaceTranslations[currentInterfaceLanguage]?.[key] || finalViewTranslations[currentInterfaceLanguage]?.[key] || fallback; }
+const savedInterfaceLanguage=localStorage.getItem('autonomiq-interface-language');
+let currentInterfaceLanguage=interfaceTranslations[savedInterfaceLanguage]?savedInterfaceLanguage:'en';
+function translateStatus(status) {
+ const key = status === 'in_progress' ? 'inProgress' : status;
+ return tr(key, status || '');
+}
+let currentUserId = null;
+
+async function loadAccountInterfaceLanguage(userId) {
+ currentUserId = userId;
+ const { data, error } = await supabase
+  .from('user_preferences')
+  .select('interface_language')
+  .eq('user_id', userId)
+  .maybeSingle();
+
+ if (error) {
+  console.warn('Could not load account language preference; using this browser preference.', error.message);
+  applyInterfaceLanguage(currentInterfaceLanguage);
+  return;
+ }
+
+ const accountLanguage = data?.interface_language;
+ const fallbackLanguage = localStorage.getItem('autonomiq-interface-language');
+ const selectedLanguage = interfaceTranslations[accountLanguage]
+  ? accountLanguage
+  : (interfaceTranslations[fallbackLanguage] ? fallbackLanguage : 'en');
+
+ applyInterfaceLanguage(selectedLanguage);
+
+ // Migrate an existing browser-only preference to the account on first sign-in.
+ if (!accountLanguage && interfaceTranslations[fallbackLanguage]) {
+  const { error: saveError } = await supabase
+   .from('user_preferences')
+   .upsert({ user_id: userId, interface_language: fallbackLanguage }, { onConflict: 'user_id' });
+  if (saveError) console.warn('Could not migrate browser language preference:', saveError.message);
+ }
+}
+
+async function saveAccountInterfaceLanguage(language) {
+ const selectedLanguage = interfaceTranslations[language] ? language : 'en';
+ applyInterfaceLanguage(selectedLanguage);
+ localStorage.setItem('autonomiq-interface-language', selectedLanguage);
+
+ if (!currentUserId) return;
+ const { error } = await supabase
+  .from('user_preferences')
+  .upsert({ user_id: currentUserId, interface_language: selectedLanguage }, { onConflict: 'user_id' });
+
+ if (error) {
+  message('settingsMessage', tr('languageSaveFailedPrefix', 'Language changed on this device, but could not be saved to your account: ') + error.message);
+  return;
+ }
+ message('settingsMessage', tr('languageSaved', 'Language preference saved to your account.'));
+}
+
+function applyInterfaceLanguage(language){
+ const selected=interfaceTranslations[language]?language:'en';
+ currentInterfaceLanguage=selected;
+ document.documentElement.lang=selected;
+ document.querySelectorAll('[data-i18n]').forEach(element=>{
+  const key=element.dataset.i18n;
+  const translation=interfaceTranslations[selected][key] || extendedInterfaceTranslations[selected]?.[key] || finalViewTranslations[selected]?.[key];
+  if(translation) element.textContent=translation;
+ });
+ document.querySelectorAll('[data-i18n-placeholder]').forEach(element=>{
+  const translation=interfaceTranslations[selected]?.[element.dataset.i18nPlaceholder] || extendedInterfaceTranslations[selected]?.[element.dataset.i18nPlaceholder] || finalViewTranslations[selected]?.[element.dataset.i18nPlaceholder];
+  if(translation) element.placeholder=translation;
+ });
+ document.querySelectorAll('[data-i18n-aria-label]').forEach(element=>{
+  const key=element.dataset.i18nAriaLabel;
+  const translation=interfaceTranslations[selected]?.[key] || extendedInterfaceTranslations[selected]?.[key] || finalViewTranslations[selected]?.[key];
+  if(translation) element.setAttribute('aria-label',translation);
+ });
+ const selector=$('interfaceLanguage');
+ if(selector) selector.value=selected;
+}
+
+
+function show(id) {
+  ['authSection','passwordRecoverySection','companySection','dashboard'].forEach(section => {
+    $(section).classList.toggle('hidden', section !== id);
+  });
+}
+
+function message(id, text) {
+  $(id).textContent = text;
+}
+
+
+async function loadDashboard() {
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session) {
+    currentCompany = null;
+    currentUserId = null;
+    show('authSection');
+    return;
+  }
+
+  await loadAccountInterfaceLanguage(session.user.id);
+
+  const { data: company, error } = await supabase
+    .from('companies')
+    .select('id,name')
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    message('authMessage', tr('companyLoadFailedPrefix', 'Could not load company: ') + error.message);
+    show('authSection');
+    return;
+  }
+
+  if (!company) {
+    show('companySection');
+    return;
+  }
+
+  currentCompany = company;
+  $('companyLabel').textContent = tr('companyPrefix', 'Company: ') + company.name;
+  show('dashboard');
+
+   await loadLeads();
+  await loadDashboardAppointments();
+  await loadNotifications();
+}
+
+
+async function loadAiManager() {
+  if (!currentCompany) return;
+  const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
+  const { data, error } = await supabase
+    .from('service_requests')
+    .select('id, service_type, description, status, ai_category, ai_priority, ai_summary, ai_processed_at, created_at, follow_up_completed, reviewed_at, customers(name)')
+    .eq('company_id', currentCompany.id)
+    .order('created_at', { ascending: false });
+
+  const priorityList = $('aiPriorityList');
+  const followUpList = $('aiFollowUpList');
+  const opportunityList = $('aiOpportunityList');
+  if (error) {
+    $('aiManagerMessage').textContent = tr('couldNotLoadInsights', 'Could not load AI insights: ') + error.message;
+    [priorityList, followUpList, opportunityList].forEach(el => el.textContent = tr('dataUnavailable', 'Data unavailable.'));
+    return;
+  }
+
+  const requests = data || [];
+  const openRequests = requests.filter(r => ['pending', 'in_progress'].includes(r.status));
+  const highPriority = requests.filter(r => r.ai_priority === 'high' && !['completed', 'cancelled'].includes(r.status));
+  const overdue = requests.filter(r => r.status === 'pending' && !r.follow_up_completed && new Date(r.created_at) < new Date(cutoff));
+  const unanalyzed = requests.filter(r => !r.ai_processed_at);
+  const reviewCandidates = openRequests.filter(r => r.status === 'pending' && r.ai_priority !== 'high' && !r.reviewed_at);
+
+  $('aiHighPriorityCount').textContent = highPriority.length;
+  $('aiOverdueCount').textContent = overdue.length;
+  $('aiUnanalyzedCount').textContent = unanalyzed.length;
+  $('aiOpenCount').textContent = openRequests.length;
+  $('aiManagerMessage').textContent = requests.length
+    ? tr('updatedJustNow', 'Updated just now. These are recommendations based on the current request records.')
+    : tr('noRequestsYet', 'No requests available yet.');
+
+  const renderList = (container, items, emptyText, getReason, action) => {
+    container.replaceChildren();
+    if (!items.length) { container.textContent = emptyText; return; }
+    items.slice(0, 8).forEach(request => {
+      const item = document.createElement('div');
+      item.className = 'card';
+      const title = document.createElement('strong');
+      title.textContent = request.customers?.name || tr('customerFallback', 'Customer');
+      const detail = document.createElement('p');
+      detail.textContent = (request.ai_category || request.service_type || tr('serviceFallback', 'Service')) +
+        ' · ' + (request.ai_summary || tr('noAISummary', 'No AI summary available'));
+      const original = document.createElement('p');
+      original.className = 'sub';
+      original.textContent = tr('originalRequest', 'Original request: ') + (request.description || tr('noOriginalDescription', 'No original description available'));
+      const reason = document.createElement('p');
+      reason.className = 'sub';
+      reason.textContent = getReason(request);
+      const openButton = document.createElement('button');
+      openButton.type = 'button';
+      openButton.textContent = tr('openInRequests', 'Open in Requests');
+      openButton.addEventListener('click', async () => {
+        document.querySelectorAll('.view-section').forEach(section => section.classList.add('hidden'));
+        $('requestsView').classList.remove('hidden');
+        document.querySelectorAll('.nav-button').forEach(nav => {
+          nav.classList.toggle('active', nav.dataset.view === 'requestsView');
+        });
+        $('requestSearch').value = '';
+        $('requestStatusFilter').value = '';
+        $('requestPriorityFilter').value = '';
+        $('requestServiceFilter').value = '';
+        await loadLeads();
+        const targetRow = Array.from($('leads').rows).find(row => row.dataset.requestId === request.id);
+        if (targetRow) {
+          targetRow.classList.add('request-highlight');
+          targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          message('leadMessage', tr('requestNotFound', 'The request could not be located in the Requests list.'));
+        }
+      });
+      item.append(title, detail, original, reason, openButton);
+      if (action === 'follow-up') {
+        const actionButton = document.createElement('button');
+        actionButton.type = 'button';
+        actionButton.textContent = tr('markFollowUpDone', 'Mark follow-up as completed');
+        actionButton.addEventListener('click', async () => {
+          actionButton.disabled = true;
+          actionButton.textContent = tr('saving', 'Saving...');
+          const { error: updateError } = await supabase
+            .from('service_requests')
+            .update({ follow_up_completed: true, follow_up_completed_at: new Date().toISOString() })
+            .eq('id', request.id)
+            .eq('company_id', currentCompany.id);
+          if (updateError) {
+            actionButton.disabled = false;
+            actionButton.textContent = tr('markFollowUpDone', 'Mark follow-up as completed');
+            $('aiManagerMessage').textContent = tr('couldNotCompleteFollowUp', 'Could not complete follow-up: ') + updateError.message;
+            return;
+          }
+          await loadAiManager();
+          await loadFollowUps();
+        });
+        item.appendChild(actionButton);
+      }
+      if (action === 'review') {
+        const reviewButton = document.createElement('button');
+        reviewButton.type = 'button';
+        reviewButton.textContent = tr('markAsReviewed', 'Mark as reviewed');
+        reviewButton.addEventListener('click', async () => {
+          reviewButton.disabled = true;
+          reviewButton.textContent = tr('saving', 'Saving...');
+          const { data: { user }, error: userError } = await supabase.auth.getUser();
+          if (userError || !user) {
+            reviewButton.disabled = false;
+            reviewButton.textContent = tr('markAsReviewed', 'Mark as reviewed');
+            $('aiManagerMessage').textContent = tr('couldNotIdentifyUser', 'Could not identify the current user. Please sign in again.');
+            return;
+          }
+          const { error: updateError } = await supabase
+            .from('service_requests')
+            .update({ reviewed_at: new Date().toISOString(), reviewed_by: user.id })
+            .eq('id', request.id)
+            .eq('company_id', currentCompany.id);
+          if (updateError) {
+            reviewButton.disabled = false;
+            reviewButton.textContent = tr('markAsReviewed', 'Mark as reviewed');
+            $('aiManagerMessage').textContent = tr('couldNotMarkReviewed', 'Could not mark request as reviewed. Apply the database migration first. Details: ') + updateError.message;
+            return;
+          }
+          await loadAiManager();
+        });
+        item.appendChild(reviewButton);
+      }
+      container.appendChild(item);
+    });
+  };
+
+  renderList(priorityList, highPriority, tr('noOpenHighPriority', 'No open high-priority requests.'), r =>
+    tr('priorityStatus', 'Priority: High · Status: ') + (r.status || 'unknown'));
+  renderList(followUpList, overdue, tr('noPendingFollowUps', 'No pending follow-ups older than 48 hours.'), r =>
+    tr('waitingSince', 'Waiting since ') + new Date(r.created_at).toLocaleString(), 'follow-up');
+  renderList(opportunityList, reviewCandidates, tr('noOpenRequestsToReview', 'No open requests to review.'), r =>
+    tr('statusPrefix', 'Status: ') + r.status + ' · Priority: ' + (r.ai_priority || 'not analyzed'), 'review');
+}
+
+async function loadNotifications() {
+  if (!currentCompany) return;
+
+  const cutoff = new Date(
+    Date.now() - 48 * 60 * 60 * 1000
+  ).toISOString();
+
+  const now = new Date().toISOString();
+
+  const nextWeek = new Date(
+    Date.now() + 7 * 24 * 60 * 60 * 1000
+  ).toISOString();
+
+  const [followUps, customerResponses, appointments] =
+    await Promise.all([
+      supabase
+        .from('service_requests')
+        .select('id, created_at, service_type, customers(name)')
+        .eq('company_id', currentCompany.id)
+        .eq('status', 'pending')
+        .eq('follow_up_completed', false)
+        .lt('created_at', cutoff),
+
+      supabase
+        .from('service_requests')
+        .select('id, service_type, customers(name)')
+        .eq('company_id', currentCompany.id)
+        .eq('waiting_for_customer', true),
+
+      supabase
+        .from('appointments')
+        .select('id, title, appointment_date')
+        .eq('company_id', currentCompany.id)
+        .eq('status', 'scheduled')
+        .gte('appointment_date', now)
+        .lte('appointment_date', nextWeek)
+    ]);
+
+  const list = $('notificationList');
+  list.replaceChildren();
+
+  if (followUps.error || customerResponses.error || appointments.error) {
+    list.textContent = tr('notificationsLoadFailed', 'Could not load all notifications.');
+    return;
+  }
+
+  const followUpData = followUps.data || [];
+  const customerData = customerResponses.data || [];
+  const appointmentData = appointments.data || [];
+
+  $('notificationFollowUps').textContent = followUpData.length;
+  $('notificationCustomers').textContent = customerData.length;
+  $('notificationAppointments').textContent = appointmentData.length;
+
+  const notifications = [
+    ...followUpData.map(item => ({
+      text: tr('notificationFollowUpOverduePrefix', 'Follow-up overdue: ') +
+        (item.customers?.name || tr('customerFallback', 'Customer')) +
+        ' — ' + item.service_type
+    })),
+
+    ...customerData.map(item => ({
+      text: tr('notificationWaitingCustomerPrefix', 'Waiting for customer: ') +
+        (item.customers?.name || tr('customerFallback', 'Customer')) +
+        ' — ' + item.service_type
+    })),
+
+    ...appointmentData.map(item => ({
+      text: tr('notificationUpcomingAppointmentPrefix', 'Upcoming appointment: ') +
+        item.title + ' — ' +
+        new Date(item.appointment_date).toLocaleString()
+    }))
+  ];
+
+  if (notifications.length === 0) {
+    list.textContent = tr('noNewNotifications', 'You have no new notifications.');
+    return;
+  }
+
+  notifications.forEach(notification => {
+    const item = document.createElement('p');
+    item.textContent = '• ' + notification.text;
+    list.appendChild(item);
+  });
+}
+
+async function loadDashboardAppointments() {
+  if (!currentCompany) return;
+
+  const container = $('dashboardAppointments');
+
+  const { data, error } = await supabase
+    .from('appointments')
+    .select('title, appointment_date, status, customers(name)')
+    .eq('company_id', currentCompany.id)
+    .eq('status', 'scheduled')
+    .gte('appointment_date', new Date().toISOString())
+    .order('appointment_date', { ascending: true })
+    .limit(5);
+
+  container.replaceChildren();
+
+  if (error) {
+    container.textContent = tr('upcomingAppointmentsLoadFailed', 'Could not load upcoming appointments.');
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.textContent = tr('noUpcomingAppointments', 'No upcoming appointments.');
+    return;
+  }
+
+  data.forEach(appointment => {
+    const item = document.createElement('p');
+
+    item.textContent =
+      appointment.title +
+      ' | ' +
+      (appointment.customers?.name || tr('noCustomerAssigned', 'No customer assigned')) +
+      ' | ' +
+      new Date(appointment.appointment_date).toLocaleString();
+
+    container.appendChild(item);
+  });
+}
+
+async function toggleCustomerWaiting(requestId, waiting) {
+  const { error } = await supabase
+    .from('service_requests')
+    .update({ waiting_for_customer: waiting })
+    .eq('id', requestId)
+    .eq('company_id', currentCompany.id);
+
+  if (error) {
+    message('leadMessage', tr('responseWaitFailedPrefix', 'Could not update customer response status: ') + error.message);
+    return;
+  }
+
+  message(
+    'leadMessage',
+    waiting
+      ? tr('requestWaitingForCustomer', 'Request marked as waiting for customer.')
+      : tr('customerReminderRemoved', 'Customer response reminder removed.')
+  );
+
+  await loadLeads();
+}
+  
+async function loadLeads() {
+  if (!currentCompany) return;
+
+  const { data, error } = await supabase
+    .from('service_requests')
+    .select(`
+      id,
+      service_type,
+      ai_category,
+      status,
+      created_at,
+      ai_priority,
+      ai_summary,
+      ai_reply,
+      ai_processed_at,
+      waiting_for_customer,
+      customers(name)
+    `)
+    .eq('company_id', currentCompany.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    message('leadMessage', tr('requestsLoadFailedPrefix', 'Could not load requests: ') + error.message);
+    return;
+  }
+
+  const leads = data || [];
+
+  const search = $('requestSearch').value.toLowerCase().trim();
+  const statusFilter = $('requestStatusFilter').value;
+  const priorityFilter = $('requestPriorityFilter').value;
+  const serviceFilter = $('requestServiceFilter').value;
+
+  const filteredLeads = leads.filter(lead => {
+    const customerName = (lead.customers?.name || '').toLowerCase();
+    const serviceName = lead.ai_category || lead.service_type || '';
+    const summaryText = (lead.ai_summary || '').toLowerCase();
+    const replyText = (lead.ai_reply || '').toLowerCase();
+
+    const matchesSearch =
+      customerName.includes(search) ||
+      serviceName.toLowerCase().includes(search) ||
+      summaryText.includes(search) ||
+      replyText.includes(search);
+
+    const matchesStatus =
+      !statusFilter || lead.status === statusFilter;
+
+    const matchesPriority =
+      !priorityFilter || lead.ai_priority === priorityFilter;
+
+    const matchesService =
+      !serviceFilter || serviceName === serviceFilter;
+
+    return matchesSearch &&
+      matchesStatus &&
+      matchesPriority &&
+      matchesService;
+  });
+
+  $('total').textContent = leads.length;
+  $('pending').textContent =
+    leads.filter(item => item.status === 'pending').length;
+  $('inProgress').textContent =
+  leads.filter(item => item.status === 'in_progress').length;
+
+$('completed').textContent =
+  leads.filter(item => item.status === 'completed').length;
+
+$('notAnalyzed').textContent =
+  leads.filter(item => !item.ai_processed_at).length;
+
+  const table = $('leads');
+  table.replaceChildren();
+
+  if (!filteredLeads.length) {
+    table.innerHTML =
+      `<tr><td colspan="7">${tr('noMatchingRequests', 'No matching requests found.')}</td></tr>`;
+    return;
+  }
+
+  filteredLeads.forEach(lead => {
+    const row = document.createElement('tr');
+    row.dataset.requestId = lead.id;
+
+    const name = document.createElement('td');
+    const service = document.createElement('td');
+    const status = document.createElement('td');
+    const priority = document.createElement('td');
+    const summary = document.createElement('td');
+    const reply = document.createElement('td');
+    const action = document.createElement('td');
+
+    name.textContent = lead.customers?.name || tr('customerFallback', 'Customer');
+    service.textContent = lead.ai_category || lead.service_type || '—';
+    priority.textContent = lead.ai_priority || tr('notAnalyzedValue', 'Not analyzed');
+    summary.textContent = lead.ai_summary || tr('notAnalyzedValue', 'Not analyzed');
+    reply.textContent = lead.ai_reply || tr('notAnalyzedValue', 'Not analyzed');
+
+    const statusSelect = document.createElement('select');
+
+    const statusOptions = [
+      ['pending', 'Pending'],
+      ['in_progress', 'In progress'],
+      ['completed', 'Completed'],
+      ['cancelled', 'Cancelled']
+    ];
+
+    statusOptions.forEach(([value, label]) => {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = lead.status || 'pending';
+
+    statusSelect.addEventListener('change', async () => {
+      const newStatus = statusSelect.value;
+      statusSelect.disabled = true;
+
+      const { error: updateError } = await supabase
+        .from('service_requests')
+        .update({ status: newStatus })
+        .eq('id', lead.id)
+        .eq('company_id', currentCompany.id);
+
+      if (updateError) {
+        message('leadMessage', tr('requestStatusUpdateFailed', 'Could not update request status.'));
+        statusSelect.value = lead.status || 'pending';
+        statusSelect.disabled = false;
+        return;
+      }
+
+      message('leadMessage', tr('requestStatusUpdated', 'Request status updated successfully.'));
+      await loadLeads();
+      await loadAnalytics();
+    });
+
+    status.appendChild(statusSelect);
+
+    const analyzeButton = document.createElement('button');
+    analyzeButton.textContent = lead.ai_processed_at
+      ? tr('analyzeAgain', 'Analyze again')
+      : tr('analyzeWithAI', 'Analyze with AI');
+
+    analyzeButton.addEventListener('click', async () => {
+      analyzeButton.disabled = true;
+      analyzeButton.textContent = tr('analyzing', 'Analyzing...');
+
+      try {
+        const { data: result, error: aiError } =
+          await supabase.functions.invoke('autonomiq-ai', {
+            body: { request_id: lead.id }
+          });
+
+        if (aiError || !result?.success) {
+          const detail = result?.error || aiError?.message;
+          message(
+            'leadMessage',
+            detail
+              ? tr('analysisFailedWithDetailPrefix', 'Analysis failed: ') + detail + tr('analysisFailedSuffix', '. You can retry.')
+              : tr('analysisFailedRetry', 'Analysis failed. You can retry.')
+          );
+          analyzeButton.disabled = false;
+          analyzeButton.textContent = tr('retryAnalysis', 'Retry analysis');
+          return;
+        }
+
+        message('leadMessage', tr('analysisSuccess', 'Request analyzed successfully.'));
+        await loadLeads();
+      } catch (error) {
+        console.error('AUTONOMIQ AI request failed:', error);
+        message(
+          'leadMessage',
+          tr('aiConnectionError', 'Could not connect to the AI service. Check your connection and retry.')
+        );
+        analyzeButton.disabled = false;
+        analyzeButton.textContent = tr('retryAnalysis', 'Retry analysis');
+      }
+    });
+
+    const editButton = document.createElement('button');
+    editButton.textContent = tr('editReply', 'Edit reply');
+
+    editButton.addEventListener('click', async () => {
+      const currentReply = lead.ai_reply || '';
+      const newReply = prompt(tr('editSuggestedReply', 'Edit suggested reply:'), currentReply);
+
+      if (newReply === null || !newReply.trim()) return;
+
+      const { error } = await supabase
+        .from('service_requests')
+        .update({ ai_reply: newReply.trim() })
+        .eq('id', lead.id)
+        .eq('company_id', currentCompany.id);
+
+      if (error) {
+        message('leadMessage', tr('requestReplySaveFailed', 'Could not save the reply.'));
+        return;
+      }
+
+      message('leadMessage', tr('requestReplyUpdated', 'Reply updated successfully.'));
+      await loadLeads();
+    });
+
+    const copyButton = document.createElement('button');
+    copyButton.textContent = tr('copyReply', 'Copy reply');
+
+    copyButton.addEventListener('click', async () => {
+      if (!lead.ai_reply) {
+        message('leadMessage', tr('noReplyToCopy', 'There is no reply to copy.'));
+        return;
+      }
+
+      await navigator.clipboard.writeText(lead.ai_reply);
+      message('leadMessage', tr('replyCopied', 'Reply copied successfully.'));
+    });
+
+    const customerWaitingButton = document.createElement('button');
+
+    customerWaitingButton.textContent = lead.waiting_for_customer
+      ? 'Remove customer reminder'
+      : 'Waiting for customer';
+
+    customerWaitingButton.addEventListener('click', async () => {
+      await toggleCustomerWaiting(
+        lead.id,
+        !lead.waiting_for_customer
+      );
+    });
+
+    action.append(
+      analyzeButton,
+      editButton,
+      copyButton,
+      customerWaitingButton
+    );
+
+    row.append(name, service, status, priority, summary, reply, action);
+    table.appendChild(row);
+  });
+}
+
+async function loadAnalytics() {
+  const { data, error } = await supabase
+    .from('service_requests')
+    .select('status, ai_priority, ai_category, service_type')
+    .eq('company_id', currentCompany.id);
+
+  if (error) {
+    $('analyticsPriority').textContent = tr('couldNotLoadAnalytics', 'Could not load analytics.');
+    $('analyticsServices').textContent = tr('couldNotLoadAnalytics', 'Could not load analytics.');
+    return;
+  }
+
+  const requests = data || [];
+
+  $('analyticsTotal').textContent = requests.length;
+
+  $('analyticsPending').textContent =
+    requests.filter(item => item.status === 'pending').length;
+
+  $('analyticsCompleted').textContent =
+    requests.filter(item => item.status === 'completed').length;
+
+  const priorities = {};
+  const services = {};
+
+  requests.forEach(item => {
+    const priority = item.ai_priority || tr('notAnalyzedValue', 'Not analyzed');
+    const service = item.ai_category || item.service_type || 'Other';
+
+    priorities[priority] = (priorities[priority] || 0) + 1;
+    services[service] = (services[service] || 0) + 1;
+  });
+
+    $('analyticsPriority').textContent =
+    Object.entries(priorities)
+      .map(([name, count]) => `${name}: ${count}`)
+      .join(' | ') || tr('noData', 'No data');
+
+  $('analyticsServices').textContent =
+    Object.entries(services)
+      .map(([name, count]) => `${name}: ${count}`)
+      .join(' | ') || tr('noData', 'No data');
+
+  function createChart(elementId, data) {
+    const chart = $(elementId);
+    chart.replaceChildren();
+
+    const entries = Object.entries(data);
+    const max = Math.max(...entries.map(([, count]) => count), 1);
+
+    entries.forEach(([name, count]) => {
+      const row = document.createElement('div');
+      row.className = 'chart-row';
+
+      const label = document.createElement('span');
+      label.className = 'chart-label';
+      label.textContent = name;
+
+      const track = document.createElement('div');
+      track.className = 'chart-track';
+
+      const fill = document.createElement('div');
+      fill.className = 'chart-fill';
+      fill.style.width = `${(count / max) * 100}%`;
+
+      const value = document.createElement('span');
+      value.className = 'chart-value';
+      value.textContent = count;
+
+      track.appendChild(fill);
+      row.append(label, track, value);
+      chart.appendChild(row);
+    });
+  }
+
+  createChart('priorityChart', priorities);
+  createChart('servicesChart', services);
+}
+
+  
+async function loadFollowUps() {
+  if (!currentCompany) return;
+
+  const cutoff = new Date(
+    Date.now() - 48 * 60 * 60 * 1000
+  ).toISOString();
+
+  const { data, error } = await supabase
+    .from('service_requests')
+    .select(`
+      id,
+      service_type,
+      description,
+      created_at,
+      follow_up_completed,
+      customers(name)
+    `)
+    .eq('company_id', currentCompany.id)
+    .eq('status', 'pending')
+    .eq('follow_up_completed', false)
+    .lt('created_at', cutoff)
+    .order('created_at', { ascending: true });
+
+  const countElement = $('followUpCount');
+  const listElement = $('followUpRequests');
+
+  if (error) {
+    countElement.textContent = '—';
+    listElement.textContent =
+      tr('followUpsLoadFailedPrefix', 'Could not load follow-up requests: ') + error.message;
+    return;
+  }
+
+  countElement.textContent = data.length;
+  listElement.replaceChildren();
+
+  if (data.length === 0) {
+    listElement.textContent =
+      tr('noOldPending', 'No pending requests older than 48 hours.');
+    return;
+  }
+
+  data.forEach(request => {
+    const item = document.createElement('div');
+    item.className = 'card';
+
+    const customer = document.createElement('h3');
+    customer.textContent =
+      request.customers?.name || tr('unknownCustomer', 'Unknown customer');
+
+    const service = document.createElement('p');
+    service.textContent = tr('servicePrefix', 'Service: ') + request.service_type;
+
+    const description = document.createElement('p');
+    description.textContent = request.description;
+
+    const date = document.createElement('p');
+    date.className = 'sub';
+    date.textContent =
+      tr('createdPrefix', 'Created: ') + new Date(request.created_at).toLocaleString();
+
+    const completeButton = document.createElement('button');
+    completeButton.textContent = tr('markFollowUpDone', 'Mark follow-up as completed');
+
+    completeButton.addEventListener('click', async () => {
+      completeButton.disabled = true;
+      completeButton.textContent = tr('saving', 'Saving...');
+
+      const { error: updateError } = await supabase
+        .from('service_requests')
+        .update({
+          follow_up_completed: true,
+          follow_up_completed_at: new Date().toISOString()
+        })
+        .eq('id', request.id)
+        .eq('company_id', currentCompany.id);
+
+      if (updateError) {
+        alert(tr('couldNotCompleteFollowUp', 'Could not complete follow-up: ') + updateError.message);
+        completeButton.disabled = false;
+        completeButton.textContent = tr('markFollowUpDone', 'Mark follow-up as completed');
+        return;
+      }
+
+      await loadFollowUps();
+    });
+
+    item.append(
+      customer,
+      service,
+      description,
+      date,
+      completeButton
+    );
+
+    listElement.appendChild(item);
+  });
+}
+
+  async function loadCustomerResponses() {
+  if (!currentCompany) return;
+
+  const { data, error } = await supabase
+    .from('service_requests')
+    .select('id, service_type, description, created_at, customers(name)')
+    .eq('company_id', currentCompany.id)
+    .eq('waiting_for_customer', true)
+    .order('created_at', { ascending: true });
+
+  const countElement = $('customerResponseCount');
+  const listElement = $('customerResponseRequests');
+
+  if (error) {
+    countElement.textContent = '—';
+    listElement.textContent = tr('couldNotLoadReminders', 'Could not load reminders: ') + error.message;
+    return;
+  }
+
+  countElement.textContent = data.length;
+  listElement.replaceChildren();
+
+  if (data.length === 0) {
+    listElement.textContent = tr('noCustomerReplies', 'No requests waiting for a customer response.');
+    return;
+  }
+
+  data.forEach(request => {
+    const item = document.createElement('div');
+    item.className = 'card';
+
+    const customer = document.createElement('h3');
+    customer.textContent = request.customers?.name || tr('unknownCustomer', 'Unknown customer');
+
+    const service = document.createElement('p');
+    service.textContent = tr('servicePrefix', 'Service: ') + request.service_type;
+
+    const description = document.createElement('p');
+    description.textContent = request.description;
+
+    const date = document.createElement('p');
+    date.className = 'sub';
+    date.textContent = tr('createdPrefix', 'Created: ') +
+      new Date(request.created_at).toLocaleString();
+
+    item.append(customer, service, description, date);
+    listElement.appendChild(item);
+  });
+}
+  async function loadAppointmentCustomers() {
+  if (!currentCompany) return;
+
+  const { data, error } = await supabase
+    .from('customers')
+    .select('id, name')
+    .eq('company_id', currentCompany.id)
+    .order('name', { ascending: true });
+
+  const select = $('appointmentCustomer');
+
+  select.replaceChildren();
+
+  const defaultOption = document.createElement('option');
+  defaultOption.value = '';
+  defaultOption.textContent = tr('noCustomerSelected', 'No customer selected');
+  select.appendChild(defaultOption);
+
+  if (error) {
+    message('appointmentMessage', tr('customersLoadFailed', 'Could not load customers.'));
+    return;
+  }
+
+  (data || []).forEach(customer => {
+    const option = document.createElement('option');
+    option.value = customer.id;
+    option.textContent = customer.name;
+    select.appendChild(option);
+  });
+}
+  async function updateAppointmentStatus(appointmentId, newStatus) {
+  const { error } = await supabase
+    .from('appointments')
+    .update({ status: newStatus })
+    .eq('id', appointmentId)
+    .eq('company_id', currentCompany.id);
+
+  if (error) {
+    alert(tr('appointmentUpdateFailedPrefix', 'Could not update appointment: ') + error.message);
+    return;
+  }
+
+  await loadAppointments();
+}
+  async function loadAppointments() {
+  if (!currentCompany) return;
+
+  const { data, error } = await supabase
+    .from('appointments')
+    .select('id, title, description, appointment_date, status, customers(name)')
+    .eq('company_id', currentCompany.id)
+    .order('appointment_date', { ascending: true });
+
+  const list = $('appointmentsList');
+  list.replaceChildren();
+
+  if (error) {
+    list.textContent = tr('couldNotLoadAppointments', 'Could not load appointments: ') + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.textContent = tr('noAppointments', 'No appointments scheduled yet.');
+    return;
+  }
+
+  data.forEach(appointment => {
+    const item = document.createElement('div');
+    item.className = 'card';
+
+    const title = document.createElement('h3');
+    title.textContent = appointment.title;
+
+    const customer = document.createElement('p');
+    customer.textContent =
+      tr('customerPrefix', 'Customer: ') + (appointment.customers?.name || tr('noCustomerAssigned', 'Not assigned'));
+
+    const date = document.createElement('p');
+    date.textContent =
+      tr('datePrefix', 'Date: ') + new Date(appointment.appointment_date).toLocaleString();
+
+    const description = document.createElement('p');
+    description.textContent = appointment.description || tr('noDescription', 'No description');
+
+    const status = document.createElement('p');
+status.textContent = tr('statusPrefix', 'Status: ') + translateStatus(appointment.status);
+
+item.append(title, customer, date, description, status);
+
+if (appointment.status === 'scheduled') {
+  const completeButton = document.createElement('button');
+  completeButton.textContent = tr('complete', 'Complete');
+
+  completeButton.addEventListener('click', async () => {
+    await updateAppointmentStatus(appointment.id, 'completed');
+  });
+
+  const cancelButton = document.createElement('button');
+  cancelButton.textContent = tr('cancel', 'Cancel');
+
+  cancelButton.addEventListener('click', async () => {
+    if (confirm(tr('confirmCancelAppointment', 'Are you sure you want to cancel this appointment?'))) {
+      await updateAppointmentStatus(appointment.id, 'cancelled');
+    }
+  });
+
+  item.append(completeButton, cancelButton);
+}
+
+list.appendChild(item);
+  });
+}
+  async function viewCustomerProfile(customerId) {
+  const { data: customer, error: customerError } = await supabase
+    .from('customers')
+    .select('id, name, email, phone')
+    .eq('id', customerId)
+    .eq('company_id', currentCompany.id)
+    .single();
+
+  if (customerError) {
+    alert(tr('customerProfileLoadFailed', 'Could not load customer profile.'));
+    return;
+  }
+
+  const { data: requests, error: requestsError } = await supabase
+    .from('service_requests')
+    .select('service_type, description, status, created_at')
+    .eq('customer_id', customerId)
+    .eq('company_id', currentCompany.id)
+    .order('created_at', { ascending: false });
+
+  const { data: appointments, error: appointmentsError } = await supabase
+    .from('appointments')
+    .select('title, appointment_date, status, description')
+    .eq('customer_id', customerId)
+    .eq('company_id', currentCompany.id)
+    .order('appointment_date', { ascending: true });
+
+  if (requestsError || appointmentsError) {
+    alert(tr('customerActivityLoadFailed', 'Could not load all customer activity.'));
+    return;
+  }
+
+  $('profileCustomerName').textContent = customer.name;
+    $('profileRequestCount').textContent = requests?.length || 0;
+$('profileAppointmentCount').textContent = appointments?.length || 0;
+    const activityDates = [
+  ...(requests || []).map(item => new Date(item.created_at)),
+  ...(appointments || []).map(item => new Date(item.appointment_date))
+];
+
+const lastActivity = activityDates.length
+  ? new Date(Math.max(...activityDates))
+  : null;
+
+$('profileLastActivity').textContent = lastActivity
+  ? 'Last activity: ' + lastActivity.toLocaleString()
+  : 'No activity yet.';
+    $('editCustomerName').value = customer.name || '';
+$('editCustomerEmail').value = customer.email || '';
+$('editCustomerPhone').value = customer.phone || '';
+
+$('editCustomerForm').classList.add('hidden');
+$('editCustomerButton').classList.remove('hidden');
+
+$('editCustomerButton').onclick = () => {
+  $('editCustomerForm').classList.remove('hidden');
+  $('editCustomerButton').classList.add('hidden');
+};
+
+$('cancelCustomerEdit').onclick = () => {
+  $('editCustomerForm').classList.add('hidden');
+  $('editCustomerButton').classList.remove('hidden');
+  message('editCustomerMessage', '');
+};
+    $('editCustomerForm').onsubmit = async event => {
+  event.preventDefault();
+
+  const newName = $('editCustomerName').value.trim();
+  const newEmail = $('editCustomerEmail').value.trim();
+  const newPhone = $('editCustomerPhone').value.trim();
+
+  if (!newName) {
+    message('editCustomerMessage', tr('customerNameRequired', 'Customer name is required.'));
+    return;
+  }
+
+  message('editCustomerMessage', tr('saving', 'Saving changes...'));
+
+  const { error } = await supabase
+    .from('customers')
+    .update({
+      name: newName,
+      email: newEmail || null,
+      phone: newPhone || null
+    })
+    .eq('id', customerId)
+    .eq('company_id', currentCompany.id);
+
+  if (error) {
+    message('editCustomerMessage', tr('companySaveFailedPrefix', 'Could not save changes: ') + error.message);
+    return;
+  }
+
+  $('profileCustomerName').textContent = newName;
+  $('profileCustomerEmail').textContent = tr('emailPrefix', 'Email: ') + (newEmail || '—');
+  $('profileCustomerPhone').textContent = tr('phonePrefix', 'Phone: ') + (newPhone || '—');
+
+  $('editCustomerForm').classList.add('hidden');
+  $('editCustomerButton').classList.remove('hidden');
+
+  message('editCustomerMessage', tr('customerUpdated', 'Customer updated successfully.'));
+
+  await loadCustomers();
+};
+$('profileCustomerEmail').textContent =
+  tr('emailPrefix', 'Email: ') + (customer.email || '—');
+$('profileCustomerPhone').textContent =
+  tr('phonePrefix', 'Phone: ') + (customer.phone || '—');
+
+const requestsContainer = $('profileCustomerRequests');
+requestsContainer.replaceChildren();
+
+if (!requests || requests.length === 0) {
+  requestsContainer.textContent = tr('noServiceRequestsYet', 'No service requests yet.');
+} else {
+  requests.forEach(request => {
+    const item = document.createElement('p');
+    item.textContent =
+      request.service_type + ' | ' +
+      translateStatus(request.status) + ' | ' +
+      request.description;
+    requestsContainer.appendChild(item);
+  });
+}
+
+const appointmentsContainer = $('profileCustomerAppointments');
+appointmentsContainer.replaceChildren();
+
+if (!appointments || appointments.length === 0) {
+  appointmentsContainer.textContent = tr('noAppointmentsYet', 'No appointments yet.');
+} else {
+  appointments.forEach(appointment => {
+    const item = document.createElement('p');
+    item.textContent =
+      appointment.title + ' | ' +
+      new Date(appointment.appointment_date).toLocaleString() +
+      ' | ' + appointment.status;
+    appointmentsContainer.appendChild(item);
+  });
+}
+
+$('customersTableContainer').classList.add('hidden');
+$('customerProfileView').classList.remove('hidden');
+}
+  async function deleteCustomer(customerId) {
+  if (!currentCompany) return;
+
+  const { count, error: countError } = await supabase
+    .from('service_requests')
+    .select('id', { count: 'exact', head: true })
+    .eq('customer_id', customerId)
+    .eq('company_id', currentCompany.id);
+
+  if (countError) {
+    alert(tr('customerRequestsCheckFailed', 'Could not check customer requests.'));
+    return;
+  }
+
+  if (count > 0) {
+    alert(tr('customerDeleteBlocked', 'This customer has service requests and cannot be deleted. Their history is protected.'));
+    return;
+  }
+
+  const confirmed = confirm(
+    tr('customerDeleteConfirm', 'Are you sure you want to delete this customer? This action cannot be undone.')
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await supabase
+    .from('customers')
+    .delete()
+    .eq('id', customerId)
+    .eq('company_id', currentCompany.id);
+
+  if (error) {
+    alert(tr('customerDeleteFailedPrefix', 'Could not delete customer: ') + error.message);
+    return;
+  }
+
+  await loadCustomers();
+}
+  async function loadCustomers() {
+  const { data, error } = await supabase
+    .from('customers')
+.select('id, name, email, phone')
+.eq('company_id', currentCompany.id)
+    .order('created_at', { ascending: false });
+
+  const table = $('customersTable');
+  table.replaceChildren();
+    $('customerSearch').oninput = () => {
+  const search = $('customerSearch').value.toLowerCase().trim();
+
+  Array.from(table.rows).forEach(row => {
+    const matches = row.textContent.toLowerCase().includes(search);
+    row.style.display = matches ? '' : 'none';
+  });
+};
+
+  if (error) {
+    table.innerHTML = `<tr><td colspan="4">${tr('customersLoadFailed', 'Could not load customers.')}</td></tr>`;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    table.innerHTML = `<tr><td colspan="4">${tr('noCustomersRegistered', 'No customers registered yet.')}</td></tr>`;
+    return;
+  }
+
+  data.forEach(customer => {
+    const row = document.createElement('tr');
+
+    const name = document.createElement('td');
+    const email = document.createElement('td');
+    const phone = document.createElement('td');
+
+    name.textContent = customer.name || '—';
+    email.textContent = customer.email || '—';
+    phone.textContent = customer.phone || '—';
+
+    const actions = document.createElement('td');
+
+const viewButton = document.createElement('button');
+viewButton.textContent = tr('profileView', 'View profile');
+
+viewButton.addEventListener('click', async () => {
+  await viewCustomerProfile(customer.id);
+});
+
+const deleteButton = document.createElement('button');
+deleteButton.textContent = tr('deleteAction', 'Delete');
+deleteButton.style.marginLeft = '8px';
+
+deleteButton.addEventListener('click', async () => {
+  await deleteCustomer(customer.id);
+});
+
+actions.append(viewButton, deleteButton);
+
+row.append(name, email, phone, actions);
+table.appendChild(row);
+  });
+}
+ $('requestSearch').addEventListener('input', () => {
+  loadLeads();
+});
+
+$('requestStatusFilter').addEventListener('change', () => {
+  loadLeads();
+});
+
+$('requestPriorityFilter').addEventListener('change', () => {
+  loadLeads();
+});
+
+$('requestServiceFilter').addEventListener('change', () => {
+  loadLeads();
+});
+  document.querySelectorAll('.nav-button').forEach(button => {
+  button.addEventListener('click', async () => {
+    const view = button.dataset.view;
+    const target = $(view);
+
+    if (!target) {
+      message('leadMessage', tr('comingSoon', 'This section is coming soon.'));
+      return;
+    }
+
+    document.querySelectorAll('.view-section').forEach(section => {
+      section.classList.add('hidden');
+    });
+
+    target.classList.remove('hidden');
+
+    document.querySelectorAll('.nav-button').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    if (view === 'customersView') {
+  await loadCustomers();
+}
+
+if (view === 'requestsView') {
+  await loadLeads();
+}
+
+if (view === 'aiManagerView') {
+  await loadAiManager();
+}
+    if (view === 'automationsView') {
+  await loadFollowUps();
+  await loadCustomerResponses();
+}
+    if (view === 'calendarView') {
+  await loadAppointmentCustomers();
+  await loadAppointments();
+}
+  if (view === 'analyticsView') {
+  await loadAnalytics();
+}
+    if (view === 'settingsView') {
+  $('settingsCompanyName').value = currentCompany.name;
+}
+  });
+}); 
+  $('refreshAiManager').addEventListener('click', async () => {
+  const button = $('refreshAiManager');
+  button.disabled = true;
+  button.textContent = tr('refreshing', 'Refreshing...');
+  await loadAiManager();
+  button.disabled = false;
+  button.textContent = tr('refreshInsights', 'Refresh insights');
+});
+
+  $('refreshFollowUps').addEventListener('click', async () => {
+  const button = $('refreshFollowUps');
+
+  button.disabled = true;
+  button.textContent = tr('refreshing', 'Refreshing...');
+
+  await loadFollowUps();
+
+  button.disabled = false;
+  button.textContent = tr('refreshFollowUps', 'Refresh follow-ups');
+});
+  $('refreshCustomerResponses').addEventListener('click', async () => {
+  const button = $('refreshCustomerResponses');
+
+  button.disabled = true;
+  button.textContent = tr('refreshing', 'Refreshing...');
+
+  await loadCustomerResponses();
+
+  button.disabled = false;
+  button.textContent = tr('refreshReminders', 'Refresh reminders');
+});
+  $('backToCustomers').addEventListener('click', () => {
+  $('customerProfileView').classList.add('hidden');
+  $('customersTableContainer').classList.remove('hidden');
+});
+  $('appointmentForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!currentCompany) return;
+
+  const title = $('appointmentTitle').value.trim();
+  const customerId = $('appointmentCustomer').value || null;
+  const appointmentDate = $('appointmentDate').value;
+  const description = $('appointmentDescription').value.trim();
+
+  if (!title || !appointmentDate) {
+    message('appointmentMessage', tr('requiredFields', 'Please complete the required fields.'));
+    return;
+  }
+
+  message('appointmentMessage', tr('appointmentSaving', 'Saving appointment...'));
+
+  const { error } = await supabase
+    .from('appointments')
+    .insert({
+      company_id: currentCompany.id,
+      customer_id: customerId,
+      title: title,
+      description: description || null,
+      appointment_date: new Date(appointmentDate).toISOString()
+    });
+
+  if (error) {
+    message('appointmentMessage', tr('appointmentSaveFailedPrefix', 'Could not save appointment: ') + error.message);
+    return;
+  }
+
+  $('appointmentForm').reset();
+
+  message('appointmentMessage', tr('appointmentSaved', 'Appointment saved successfully.'));
+
+  await loadAppointments();
+});
+  const languageSelector=$('interfaceLanguage');
+if(languageSelector){
+ languageSelector.addEventListener('change',async()=>{
+  await saveAccountInterfaceLanguage(languageSelector.value);
+  if (currentCompany) {
+    if (!$('aiManagerView').classList.contains('hidden')) loadAiManager();
+    if (!$('requestsView').classList.contains('hidden')) loadLeads();
+    if (!$('automationsView').classList.contains('hidden')) { loadFollowUps(); loadCustomerResponses(); }
+    if (!$('calendarView').classList.contains('hidden')) loadAppointments();
+    if (!$('analyticsView').classList.contains('hidden')) loadAnalytics();
+  }
+ });
+}
+applyInterfaceLanguage(currentInterfaceLanguage);
+
+$('companySettingsForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!currentCompany) return;
+
+  const newName = $('settingsCompanyName').value.trim();
+
+  if (!newName) {
+    message('settingsMessage', tr('companyNameRequired', 'Company name cannot be empty.'));
+    return;
+  }
+
+  message('settingsMessage', tr('saving', 'Saving changes...'));
+
+  const { error } = await supabase
+    .from('companies')
+    .update({ name: newName })
+    .eq('id', currentCompany.id);
+
+  if (error) {
+    message('settingsMessage', tr('companySaveFailedPrefix', 'Could not save changes: ') + error.message);
+    return;
+  }
+
+  currentCompany.name = newName;
+  $('companyLabel').textContent = tr('companyPrefix', 'Company: ') + newName;
+
+  message('settingsMessage', tr('companyNameUpdated', 'Company name updated successfully.'));
+});
+  $('authForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  message('authMessage', tr('signingIn', 'Signing in...'));
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('password').value
+  });
+
+  if (error) {
+    message('authMessage', tr('authErrorPrefix', 'Authentication failed: ') + error.message);
+    return;
+  }
+
+  message('authMessage', '');
+  await loadDashboard();
+});
+
+
+$('resetPasswordButton').addEventListener('click', async () => {
+  const email = $('email').value.trim();
+  if (!email) {
+    message('authMessage', tr('resetPasswordHelp', 'Enter your account email and we will send you a secure password reset link.'));
+    $('email').focus();
+    return;
+  }
+
+  message('authMessage', tr('requestingPasswordReset', 'Sending password reset email...'));
+  const redirectTo = new URL(window.location.pathname, window.location.origin).toString();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+  if (error) {
+    message('authMessage', tr('passwordResetEmailFailedPrefix', 'Could not send password reset email: ') + error.message);
+    return;
+  }
+  message('authMessage', tr('passwordResetEmailSent', 'If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.'));
+});
+
+$('passwordRecoveryForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const password = $('newPassword').value;
+  const confirmation = $('confirmNewPassword').value;
+  if (password.length < 8) {
+    message('passwordRecoveryMessage', tr('passwordMinLength', 'Use at least 8 characters.'));
+    return;
+  }
+  if (password !== confirmation) {
+    message('passwordRecoveryMessage', tr('passwordsDoNotMatch', 'The passwords do not match.'));
+    return;
+  }
+
+  const submitButton = $('passwordRecoveryForm').querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  message('passwordRecoveryMessage', tr('updatingPassword', 'Updating password...'));
+  const { error } = await supabase.auth.updateUser({ password });
+  submitButton.disabled = false;
+  if (error) {
+    message('passwordRecoveryMessage', tr('passwordUpdateFailedPrefix', 'Could not update password: ') + error.message);
+    return;
+  }
+
+  await supabase.auth.signOut();
+  window.history.replaceState({}, document.title, window.location.pathname);
+  $('passwordRecoveryForm').reset();
+  show('authSection');
+  message('authMessage', tr('passwordUpdated', 'Password updated. Please sign in with your new password.'));
+});
+
+$('signupButton').addEventListener('click', async () => {
+  message('authMessage', tr('creatingAccount', 'Creating account...'));
+
+  const { data, error } = await supabase.auth.signUp({
+    email: $('email').value.trim(),
+    password: $('password').value
+  });
+
+  if (error) {
+    message('authMessage', tr('accountCreateFailedPrefix', 'Could not create account: ') + error.message);
+    return;
+  }
+
+  if (!data.session) {
+    message('authMessage', tr('confirmAccountEmail', 'Check your email to confirm your account, then log in.'));
+    return;
+  }
+
+  message('authMessage', tr('accountCreated', 'Account created.'));
+  await loadDashboard();
+});
+
+$('companyForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  message('companyMessage', tr('creatingCompany', 'Creating company...'));
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    message('companyMessage', tr('pleaseLogInAgain', 'Please log in again.'));
+    return;
+  }
+
+  const { error } = await supabase
+    .from('companies')
+    .insert({
+      name: $('companyName').value.trim(),
+      owner_id: user.id
+    });
+
+  if (error) {
+    message('companyMessage', tr('companyCreateFailedPrefix', 'Could not create company: ') + error.message);
+    return;
+  }
+
+  message('companyMessage', '');
+  await loadDashboard();
+});
+
+$('leadForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!currentCompany) return;
+
+  message('leadMessage', tr('savingRequest', 'Saving request...'));
+
+  const { data: customer, error: customerError } = await supabase
+    .from('customers')
+    .insert({
+      company_id: currentCompany.id,
+      name: $('customerName').value.trim(),
+      email: $('customerEmail').value.trim() || null,
+      phone: $('phone').value.trim() || null
+    })
+    .select('id')
+    .single();
+
+  if (customerError) {
+    message('leadMessage', tr('customerCreateFailedPrefix', 'Could not create customer: ') + customerError.message);
+    return;
+  }
+
+  
+const { data: newRequest, error } = await supabase
+  .from('service_requests')
+  .insert({
+    company_id: currentCompany.id,
+    customer_id: customer.id,
+    service_type: $('service').value,
+    description: $('details').value.trim()
+  })
+  .select('id')
+  .single();
+
+if (error) {
+  message('leadMessage', tr('requestSaveFailedPrefix', 'Could not save request: ') + error.message);
+  return;
+}
+
+$('leadForm').reset();
+message('leadMessage', tr('requestSavedAnalyzing', 'Request saved. Analyzing automatically...'));
+
+try {
+  const { data: analysisResult, error: analysisError } =
+    await supabase.functions.invoke('autonomiq-ai',
+      {
+        body: {
+          request_id: newRequest.id
+        }
+      }
+    );
+
+  if (analysisError || !analysisResult?.success) {
+    console.error(
+      'AUTONOMIQ automatic analysis failed:',
+      analysisError || analysisResult?.error
+    );
+    message(
+      'leadMessage',
+      tr('requestSavedAnalysisFailed', tr('requestSavedAnalysisFailed', 'Request saved, but automatic analysis failed. You can analyze it manually.'))
+    );
+  } else {
+    message('leadMessage', tr('requestSavedAnalyzed', 'Request saved and analyzed successfully.'));
+  }
+} catch (analysisException) {
+  console.error('AUTONOMIQ automatic analysis could not connect:', analysisException);
+  message(
+    'leadMessage',
+    tr('requestSavedAnalysisFailed', 'Request saved, but automatic analysis failed. You can analyze it manually.')
+  );
+}
+
+await loadLeads();
+});
+
+$('logoutButton').addEventListener('click', async () => {
+  await supabase.auth.signOut();
+  currentCompany = null;
+  show('authSection');
+});
+
+supabase.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    show('passwordRecoverySection');
+    message('passwordRecoveryMessage', '');
+    return;
+  }
+  if (event === 'SIGNED_OUT' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+    if (!window.location.hash.includes('type=recovery')) loadDashboard();
+  }
+});
+window.testAutonomiqAI = async (requestId) => {
+  const { data, error } = await supabase.functions.invoke('autonomiq-ai',
+    {
+      body: { request_id: requestId }
+    }
+  );
+
+  if (error) {
+    console.error('AUTONOMIQ AI error:', error);
+    alert(tr('aiConnectionFailed', 'Could not connect to AUTONOMIQ AI. Check the console for details.'));
+    return;
+  }
+
+  console.log('AUTONOMIQ AI response:', data);
+  alert(tr('aiConnectionSuccess', 'AUTONOMIQ AI connection successful.'));
+};
+if (!window.location.hash.includes('type=recovery')) loadDashboard();
+</script>
+</body>
+</html>
