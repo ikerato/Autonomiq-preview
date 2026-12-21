@@ -71,6 +71,59 @@ th,td{text-align:left;padding:13px;border-bottom:1px solid #293650;font-size:13p
 th{color:#94a3b8}
 .message{color:#93c5fd;white-space:pre-wrap;margin-top:12px}
 .hidden{display:none}
+
+/* Request details: readable two-column definition list */
+#requestDetailPanel {
+  margin-top: 24px;
+  padding: 26px;
+  scroll-margin-top: 24px;
+}
+#requestDetailPanel h3 {
+  margin: 0;
+  font-size: 22px;
+}
+#requestDetailFields {
+  display: grid;
+  grid-template-columns: minmax(145px, 190px) minmax(0, 1fr);
+  column-gap: 24px;
+  margin: 22px 0 0;
+}
+#requestDetailFields dt,
+#requestDetailFields dd {
+  min-width: 0;
+  margin: 0;
+  padding: 13px 0;
+  border-bottom: 1px solid #293650;
+  line-height: 1.5;
+}
+#requestDetailFields dt {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+}
+#requestDetailFields dd {
+  color: #f1f5f9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#requestDetailFields dd:last-child {
+  border-bottom: 0;
+}
+@media (max-width: 600px) {
+  #requestDetailPanel { padding: 18px; }
+  #requestDetailFields {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  #requestDetailFields dt {
+    padding: 12px 0 2px;
+    border-bottom: 0;
+  }
+  #requestDetailFields dd {
+    padding: 0 0 12px;
+  }
+}
+
 footer{text-align:center;padding:35px;color:#64748b;font-size:12px}
 @media(max-width:650px){form,.stats{grid-template-columns:1fr}form button,form textarea{grid-column:1}main{margin:25px auto}h1{font-size:27px}}
 .analytics-chart {
