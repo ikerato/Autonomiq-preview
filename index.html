@@ -538,6 +538,18 @@ table {
         <dt data-i18n="aiSummary">AI Summary</dt><dd id="detailSummary"></dd>
         <dt data-i18n="suggestedReply">Suggested Reply</dt><dd id="detailReply"></dd>
       </dl>
+      <div class="card" id="emailDraftSection">
+        <h3 data-i18n="emailDraftTitle">Prepare customer email</h3>
+        <p class="sub" data-i18n="emailDraftNotice">Save a draft for review. Nothing will be sent.</p>
+        <label for="emailDraftTo" data-i18n="emailRecipient">Recipient</label>
+        <input id="emailDraftTo" type="email" readonly>
+        <label for="emailDraftSubject" data-i18n="emailSubject">Subject</label>
+        <input id="emailDraftSubject" type="text" maxlength="200">
+        <label for="emailDraftText" data-i18n="emailContent">Email content</label>
+        <textarea id="emailDraftText" rows="6" maxlength="20000"></textarea>
+        <button id="saveEmailDraft" type="button" data-i18n="saveEmailDraft">Save draft</button>
+        <p id="emailDraftMessage" class="message" aria-live="polite"></p>
+      </div>
     </section>
   </div>
 </section>
@@ -870,6 +882,17 @@ Object.assign(extendedInterfaceTranslations.es, {"scheduled":"Programada"});
 Object.assign(extendedInterfaceTranslations.fr, {"scheduled":"Planifié"});
 Object.assign(extendedInterfaceTranslations.it, {"scheduled":"Programmato"});
 Object.assign(extendedInterfaceTranslations.de, {"scheduled":"Geplant"});
+
+Object.assign(extendedInterfaceTranslations.en, { emailDraftCheckFailed: "Could not verify the draft state. Reopen this request before retrying." });
+Object.assign(extendedInterfaceTranslations.es, { emailDraftCheckFailed: "No se pudo verificar el estado del borrador. Vuelve a abrir la solicitud antes de intentarlo de nuevo." });
+Object.assign(extendedInterfaceTranslations.fr, { emailDraftCheckFailed: "Impossible de vérifier l’état du brouillon. Rouvrez la demande avant de réessayer." });
+Object.assign(extendedInterfaceTranslations.it, { emailDraftCheckFailed: "Impossibile verificare lo stato della bozza. Riapri la richiesta prima di riprovare." });
+Object.assign(extendedInterfaceTranslations.de, { emailDraftCheckFailed: "Der Entwurfsstatus konnte nicht überprüft werden. Öffne die Anfrage erneut, bevor du es erneut versuchst." });
+Object.assign(extendedInterfaceTranslations.en, { emailDraftTitle: "Prepare customer email", emailDraftNotice: "Save a draft for review. Nothing will be sent.", emailRecipient: "Recipient", emailSubject: "Subject", emailContent: "Email content", saveEmailDraft: "Save draft", emailDraftSaved: "Draft saved for review.", emailDraftExists: "An existing draft is available. Review it below.", emailDraftMissingData: "A valid customer email and a reply are required.", emailDraftFailed: "Could not save the draft. Please try again.", emailDraftLoading: "Checking existing drafts..." });
+Object.assign(extendedInterfaceTranslations.es, { emailDraftTitle: "Preparar correo para el cliente", emailDraftNotice: "Guarda un borrador para revisarlo. No se enviará nada.", emailRecipient: "Destinatario", emailSubject: "Asunto", emailContent: "Contenido del correo", saveEmailDraft: "Guardar borrador", emailDraftSaved: "Borrador guardado para revisión.", emailDraftExists: "Hay un borrador existente. Revísalo a continuación.", emailDraftMissingData: "Se necesita un correo válido del cliente y una respuesta.", emailDraftFailed: "No se pudo guardar el borrador. Inténtalo de nuevo.", emailDraftLoading: "Comprobando borradores existentes..." });
+Object.assign(extendedInterfaceTranslations.fr, { emailDraftTitle: "Préparer un e-mail client", emailDraftNotice: "Enregistrez un brouillon pour le vérifier. Rien ne sera envoyé.", emailRecipient: "Destinataire", emailSubject: "Objet", emailContent: "Contenu de l’e-mail", saveEmailDraft: "Enregistrer le brouillon", emailDraftSaved: "Brouillon enregistré pour vérification.", emailDraftExists: "Un brouillon existe déjà. Vérifiez-le ci-dessous.", emailDraftMissingData: "Une adresse e-mail valide et une réponse sont requises.", emailDraftFailed: "Impossible d’enregistrer le brouillon. Réessayez.", emailDraftLoading: "Vérification des brouillons existants..." });
+Object.assign(extendedInterfaceTranslations.it, { emailDraftTitle: "Prepara l’e-mail al cliente", emailDraftNotice: "Salva una bozza da controllare. Non verrà inviato nulla.", emailRecipient: "Destinatario", emailSubject: "Oggetto", emailContent: "Contenuto dell’e-mail", saveEmailDraft: "Salva bozza", emailDraftSaved: "Bozza salvata per la revisione.", emailDraftExists: "È già disponibile una bozza. Controllala qui sotto.", emailDraftMissingData: "Sono necessari un indirizzo e-mail valido e una risposta.", emailDraftFailed: "Impossibile salvare la bozza. Riprova.", emailDraftLoading: "Controllo delle bozze esistenti..." });
+Object.assign(extendedInterfaceTranslations.de, { emailDraftTitle: "Kunden-E-Mail vorbereiten", emailDraftNotice: "Entwurf zur Prüfung speichern. Es wird nichts versendet.", emailRecipient: "Empfänger", emailSubject: "Betreff", emailContent: "E-Mail-Inhalt", saveEmailDraft: "Entwurf speichern", emailDraftSaved: "Entwurf zur Prüfung gespeichert.", emailDraftExists: "Ein vorhandener Entwurf ist verfügbar. Bitte unten prüfen.", emailDraftMissingData: "Eine gültige Kunden-E-Mail-Adresse und eine Antwort sind erforderlich.", emailDraftFailed: "Der Entwurf konnte nicht gespeichert werden. Bitte erneut versuchen.", emailDraftLoading: "Vorhandene Entwürfe werden geprüft..." });
 
 const finalViewTranslations={"en":{"automationsTitle":"Automations","automationsSubtitle":"Automate and monitor your business workflows.","pendingFollowUp":"Pending request follow-up","pendingFollowUpHelp":"Automatically identify pending requests that have been waiting for more than 48 hours.","requestsNeedingFollowUp":"Requests needing follow-up","refreshFollowUps":"Refresh follow-ups","loadingFollowUps":"Loading follow-up requests...","customerResponseReminders":"Customer response reminders","waitingCustomerHelp":"Requests currently waiting for a customer response.","waitingForCustomer":"Waiting for customer","refreshReminders":"Refresh reminders","loadingReminders":"Loading customer reminders...","calendarTitle":"Calendar","calendarSubtitle":"Manage appointments, technical visits and scheduled jobs.","createAppointment":"Create appointment","appointmentTitleLabel":"Appointment title","appointmentTitlePlaceholder":"e.g. Plumbing inspection","noCustomerSelected":"No customer selected","dateAndTime":"Date and time","description":"Description","appointmentDescriptionPlaceholder":"Appointment details","saveAppointment":"Save appointment","upcomingAppointments":"Upcoming appointments","loadingAppointments":"Loading appointments...","analyticsTitle":"Business Analytics","analyticsSubtitle":"Understand your business performance.","pendingRequests":"Pending requests","completedRequests":"Completed requests","requestsByPriority":"Requests by priority","loadingAnalytics":"Loading analytics...","requestsByService":"Requests by service"},"es":{"automationsTitle":"Automatizaciones","automationsSubtitle":"Automatiza y supervisa los procesos de tu empresa.","pendingFollowUp":"Seguimiento de solicitudes pendientes","pendingFollowUpHelp":"Identifica automáticamente las solicitudes pendientes que llevan más de 48 horas esperando.","requestsNeedingFollowUp":"Solicitudes que requieren seguimiento","refreshFollowUps":"Actualizar seguimientos","loadingFollowUps":"Cargando solicitudes pendientes de seguimiento...","customerResponseReminders":"Recordatorios de respuesta del cliente","waitingCustomerHelp":"Solicitudes que están esperando actualmente una respuesta del cliente.","waitingForCustomer":"En espera del cliente","refreshReminders":"Actualizar recordatorios","loadingReminders":"Cargando recordatorios de clientes...","calendarTitle":"Calendario","calendarSubtitle":"Gestiona citas, visitas técnicas y trabajos programados.","createAppointment":"Crear cita","appointmentTitleLabel":"Título de la cita","appointmentTitlePlaceholder":"Ej.: revisión de fontanería","noCustomerSelected":"Ningún cliente seleccionado","dateAndTime":"Fecha y hora","description":"Descripción","appointmentDescriptionPlaceholder":"Detalles de la cita","saveAppointment":"Guardar cita","upcomingAppointments":"Próximas citas","loadingAppointments":"Cargando citas...","analyticsTitle":"Analítica empresarial","analyticsSubtitle":"Comprueba el rendimiento de tu empresa.","pendingRequests":"Solicitudes pendientes","completedRequests":"Solicitudes completadas","requestsByPriority":"Solicitudes por prioridad","loadingAnalytics":"Cargando analítica...","requestsByService":"Solicitudes por servicio"},"fr":{"automationsTitle":"Automatisations","automationsSubtitle":"Automatisez et suivez les processus de votre entreprise.","pendingFollowUp":"Suivi des demandes en attente","pendingFollowUpHelp":"Repérez automatiquement les demandes en attente depuis plus de 48 heures.","requestsNeedingFollowUp":"Demandes nécessitant un suivi","refreshFollowUps":"Actualiser les suivis","loadingFollowUps":"Chargement des demandes à suivre...","customerResponseReminders":"Rappels de réponse client","waitingCustomerHelp":"Demandes en attente d’une réponse du client.","waitingForCustomer":"En attente du client","refreshReminders":"Actualiser les rappels","loadingReminders":"Chargement des rappels clients...","calendarTitle":"Calendrier","calendarSubtitle":"Gérez les rendez-vous, les visites techniques et les interventions planifiées.","createAppointment":"Créer un rendez-vous","appointmentTitleLabel":"Titre du rendez-vous","appointmentTitlePlaceholder":"Ex. : inspection de plomberie","noCustomerSelected":"Aucun client sélectionné","dateAndTime":"Date et heure","description":"Description","appointmentDescriptionPlaceholder":"Détails du rendez-vous","saveAppointment":"Enregistrer le rendez-vous","upcomingAppointments":"Prochains rendez-vous","loadingAppointments":"Chargement des rendez-vous...","analyticsTitle":"Analyses de l’entreprise","analyticsSubtitle":"Suivez les performances de votre entreprise.","pendingRequests":"Demandes en attente","completedRequests":"Demandes terminées","requestsByPriority":"Demandes par priorité","loadingAnalytics":"Chargement des analyses...","requestsByService":"Demandes par service"},"it":{"automationsTitle":"Automazioni","automationsSubtitle":"Automatizza e monitora i flussi di lavoro aziendali.","pendingFollowUp":"Follow-up delle richieste in sospeso","pendingFollowUpHelp":"Individua automaticamente le richieste in sospeso da più di 48 ore.","requestsNeedingFollowUp":"Richieste che richiedono un follow-up","refreshFollowUps":"Aggiorna follow-up","loadingFollowUps":"Caricamento delle richieste da seguire...","customerResponseReminders":"Promemoria di risposta del cliente","waitingCustomerHelp":"Richieste attualmente in attesa di una risposta del cliente.","waitingForCustomer":"In attesa del cliente","refreshReminders":"Aggiorna promemoria","loadingReminders":"Caricamento dei promemoria clienti...","calendarTitle":"Calendario","calendarSubtitle":"Gestisci appuntamenti, visite tecniche e lavori programmati.","createAppointment":"Crea appuntamento","appointmentTitleLabel":"Titolo dell’appuntamento","appointmentTitlePlaceholder":"Es.: controllo idraulico","noCustomerSelected":"Nessun cliente selezionato","dateAndTime":"Data e ora","description":"Descrizione","appointmentDescriptionPlaceholder":"Dettagli dell’appuntamento","saveAppointment":"Salva appuntamento","upcomingAppointments":"Prossimi appuntamenti","loadingAppointments":"Caricamento appuntamenti...","analyticsTitle":"Analisi aziendale","analyticsSubtitle":"Monitora le prestazioni della tua azienda.","pendingRequests":"Richieste in sospeso","completedRequests":"Richieste completate","requestsByPriority":"Richieste per priorità","loadingAnalytics":"Caricamento analisi...","requestsByService":"Richieste per servizio"},"de":{"automationsTitle":"Automatisierungen","automationsSubtitle":"Automatisieren und überwachen Sie Ihre Geschäftsabläufe.","pendingFollowUp":"Nachverfolgung ausstehender Anfragen","pendingFollowUpHelp":"Erkennen Sie automatisch ausstehende Anfragen, die länger als 48 Stunden warten.","requestsNeedingFollowUp":"Anfragen mit Nachverfolgungsbedarf","refreshFollowUps":"Nachverfolgung aktualisieren","loadingFollowUps":"Anfragen werden geladen...","customerResponseReminders":"Erinnerungen an Kundenantworten","waitingCustomerHelp":"Anfragen, die derzeit auf eine Antwort des Kunden warten.","waitingForCustomer":"Wartet auf Kunden","refreshReminders":"Erinnerungen aktualisieren","loadingReminders":"Kundenerinnerungen werden geladen...","calendarTitle":"Kalender","calendarSubtitle":"Verwalten Sie Termine, technische Besuche und geplante Arbeiten.","createAppointment":"Termin erstellen","appointmentTitleLabel":"Termintitel","appointmentTitlePlaceholder":"z. B. Sanitärinspektion","noCustomerSelected":"Kein Kunde ausgewählt","dateAndTime":"Datum und Uhrzeit","description":"Beschreibung","appointmentDescriptionPlaceholder":"Termindetails","saveAppointment":"Termin speichern","upcomingAppointments":"Bevorstehende Termine","loadingAppointments":"Termine werden geladen...","analyticsTitle":"Unternehmensanalysen","analyticsSubtitle":"Behalten Sie die Unternehmensleistung im Blick.","pendingRequests":"Ausstehende Anfragen","completedRequests":"Abgeschlossene Anfragen","requestsByPriority":"Anfragen nach Priorität","loadingAnalytics":"Analysen werden geladen...","requestsByService":"Anfragen nach Service"}};
 const requestDetailTranslations={"en":{"viewDetails":"View details","requestDetailTitle":"Request details","closeDetails":"Close","originalDescriptionLabel":"Original description","loadingRequestDetails":"Loading request details...","requestDetailsLoadFailed":"Could not load this request. Check access and try again."},"es":{"viewDetails":"Ver detalles","requestDetailTitle":"Detalles de la solicitud","closeDetails":"Cerrar","originalDescriptionLabel":"Descripción original","loadingRequestDetails":"Cargando detalles de la solicitud...","requestDetailsLoadFailed":"No se pudo cargar esta solicitud. Comprueba el acceso e inténtalo de nuevo."},"fr":{"viewDetails":"Voir les détails","requestDetailTitle":"Détails de la demande","closeDetails":"Fermer","originalDescriptionLabel":"Description originale","loadingRequestDetails":"Chargement des détails de la demande...","requestDetailsLoadFailed":"Impossible de charger cette demande. Vérifiez l’accès et réessayez."},"it":{"viewDetails":"Visualizza dettagli","requestDetailTitle":"Dettagli della richiesta","closeDetails":"Chiudi","originalDescriptionLabel":"Descrizione originale","loadingRequestDetails":"Caricamento dei dettagli della richiesta...","requestDetailsLoadFailed":"Impossibile caricare questa richiesta. Verifica l’accesso e riprova."},"de":{"viewDetails":"Details anzeigen","requestDetailTitle":"Anfragedetails","closeDetails":"Schließen","originalDescriptionLabel":"Ursprüngliche Beschreibung","loadingRequestDetails":"Anfragedetails werden geladen...","requestDetailsLoadFailed":"Diese Anfrage konnte nicht geladen werden. Prüfen Sie den Zugriff und versuchen Sie es erneut."}};
@@ -1542,6 +1565,9 @@ $('notAnalyzed').textContent =
   });
 }
 
+let activeEmailDraftRequestId = null;
+let emailDraftSaveInProgress = false;
+
 async function openRequestDetails(requestId) {
   const panel = $('requestDetailPanel');
   const output = {
@@ -1592,9 +1618,77 @@ async function openRequestDetails(requestId) {
   output.priority.textContent = request.ai_priority || tr('notAnalyzedValue', 'Not analyzed');
   output.summary.textContent = request.ai_summary || tr('notAnalyzedValue', 'Not analyzed');
   output.reply.textContent = request.ai_reply || tr('notAnalyzedValue', 'Not analyzed');
+  activeEmailDraftRequestId = request.id;
+  $('emailDraftTo').value = customer?.email || '';
+  $('emailDraftSubject').value = tr('service', 'Service') + ': ' + (request.ai_category || request.service_type || 'Request');
+  $('emailDraftText').value = request.ai_reply || '';
+  $('saveEmailDraft').disabled = false;
+  $('saveEmailDraft').textContent = tr('saveEmailDraft', 'Save draft');
+  $('emailDraftMessage').textContent = tr('emailDraftLoading', 'Checking existing drafts...');
+  const { data: existingDraft, error: draftLookupError } = await supabase
+    .from('email_outbox')
+    .select('id, status, subject, text_body, created_at')
+    .eq('service_request_id', request.id)
+    .eq('company_id', currentCompany.id)
+    .eq('status', 'draft')
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (activeEmailDraftRequestId === request.id) {
+    if (!draftLookupError && existingDraft) {
+      $('emailDraftSubject').value = existingDraft.subject || $('emailDraftSubject').value;
+      $('emailDraftText').value = existingDraft.text_body || $('emailDraftText').value;
+      $('saveEmailDraft').disabled = true;
+      $('emailDraftMessage').textContent = tr('emailDraftExists', 'An existing draft is available. Review it below.');
+    } else {
+      if (draftLookupError) {
+        $('saveEmailDraft').disabled = true;
+        $('emailDraftMessage').textContent = tr('emailDraftCheckFailed', 'Could not verify whether a draft already exists. Reopen this request to try again.');
+      } else {
+        $('emailDraftMessage').textContent = '';
+      }
+    }
+  }
   $('requestDetailMessage').textContent = '';
   panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+
+$('saveEmailDraft')?.addEventListener('click', async () => {
+  const button = $('saveEmailDraft');
+  if (!activeEmailDraftRequestId || emailDraftSaveInProgress || button.disabled) return;
+  const recipient = $('emailDraftTo').value.trim();
+  const subject = $('emailDraftSubject').value.trim();
+  const text = $('emailDraftText').value.trim();
+  if (!recipient.includes('@') || !subject || !text) {
+    $('emailDraftMessage').textContent = tr('emailDraftMissingData', 'A valid customer email and a reply are required.');
+    return;
+  }
+  emailDraftSaveInProgress = true;
+  button.disabled = true;
+  $('emailDraftMessage').textContent = tr('emailDraftLoading', 'Checking existing drafts...');
+  try {
+    const { data, error } = await supabase.functions.invoke('autonomiq-email', {
+      body: { action: 'draft', request_id: activeEmailDraftRequestId, subject, text }
+    });
+    if (error || !data?.success || data.draft?.status !== 'draft') {
+      throw error || new Error('Draft creation was not confirmed');
+    }
+    if (data.draft.created === false) {
+      await openRequestDetails(activeEmailDraftRequestId);
+      $('emailDraftMessage').textContent = tr('emailDraftExists', 'An existing draft is available. Review it below.');
+    } else {
+      $('emailDraftMessage').textContent = tr('emailDraftSaved', 'Draft saved for review.');
+      button.textContent = tr('emailDraftSaved', 'Draft saved for review.');
+    }
+  } catch (error) {
+    console.error('Could not save email draft:', error);
+    $('emailDraftMessage').textContent = tr('emailDraftCheckFailed', 'The save result could not be confirmed. Reopen this request to check for an existing draft before retrying.');
+    // Fail closed: the server may have created the draft even if the response was lost.
+    button.disabled = true;
+  } finally {
+    emailDraftSaveInProgress = false;
+  }
+});
 
 $('closeRequestDetail')?.addEventListener('click', () => {
   $('requestDetailPanel').classList.add('hidden');
