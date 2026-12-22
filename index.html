@@ -292,6 +292,42 @@ table {
     white-space: nowrap;
   }
 }
+
+/* Polished customer-email composer and accessible send confirmation. */
+.email-draft-card{padding:26px;background:linear-gradient(145deg,#17243b 0%,#121c30 100%);border-color:#344563;box-shadow:0 16px 38px rgba(0,0,0,.18)}
+.email-draft-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px}
+.email-draft-heading h3{margin:0 0 7px;font-size:21px;letter-spacing:-.3px}
+.email-draft-heading .sub{margin:0;line-height:1.55}
+.email-draft-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border:1px solid #365783;border-radius:12px;background:#1d3558;color:#93c5fd;font-size:20px}
+.email-draft-fields{display:grid;grid-template-columns:1fr;gap:15px}
+.email-field label{display:block;margin:0 0 6px;color:#cbd5e1;font-size:13px;font-weight:700}
+.email-field input,.email-field textarea{margin:0;background:#0d1729;border-color:#354663;border-radius:9px;padding:13px 14px;line-height:1.5}
+.email-field input[readonly]{color:#cbd5e1;background:#111d31}
+.email-field textarea{min-height:145px;resize:vertical}
+.email-draft-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:20px}
+.email-draft-actions button{margin:0;min-height:42px;padding:11px 17px;border-radius:9px}
+.email-draft-actions .email-primary-button{background:#3b82f6;box-shadow:0 5px 14px rgba(59,130,246,.2)}
+.email-draft-actions .email-primary-button:hover{background:#2563eb}
+.email-draft-actions button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.email-draft-status{min-height:20px;margin-top:13px}
+#emailSendConfirmation{width:min(560px,calc(100% - 32px));max-width:560px;padding:0;border:1px solid #3a4b68;border-radius:18px;background:#121d31;color:#f1f5f9;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+#emailSendConfirmation::backdrop{background:rgba(3,8,20,.76);backdrop-filter:blur(4px)}
+.email-confirmation-content{padding:26px}
+.email-confirmation-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:18px}
+.email-confirmation-heading h2{margin:0 0 6px;font-size:21px}
+.email-confirmation-heading p{margin:0;color:#9fb0c8;line-height:1.5;font-size:14px}
+.email-confirmation-mark{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:12px;background:#1d3558;color:#93c5fd;font-size:19px}
+.email-confirmation-summary{display:grid;gap:12px;padding:16px;border:1px solid #2d3d58;border-radius:12px;background:#0d1729}
+.email-confirmation-label{display:block;margin-bottom:4px;color:#8fa2bd;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.email-confirmation-value{display:block;overflow-wrap:anywhere;color:#f1f5f9;font-size:14px;line-height:1.5}
+#emailConfirmationBody{max-height:180px;overflow:auto;white-space:pre-wrap}
+.email-confirmation-warning{margin:15px 0 0;color:#c4d2e5;font-size:13px;line-height:1.5}
+.email-confirmation-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:22px}
+.email-confirmation-actions button{min-width:112px;margin:0;border-radius:9px}
+.email-confirmation-actions .email-confirm-send{background:#3b82f6}
+.email-confirmation-actions .email-confirm-send:hover{background:#2563eb}
+@media(max-width:520px){.email-draft-card{padding:18px}.email-draft-actions{display:grid;grid-template-columns:1fr}.email-draft-actions button{width:100%}.email-confirmation-content{padding:20px}.email-confirmation-actions{display:grid;grid-template-columns:1fr}.email-confirmation-actions button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -538,19 +574,34 @@ table {
         <dt data-i18n="aiSummary">AI Summary</dt><dd id="detailSummary"></dd>
         <dt data-i18n="suggestedReply">Suggested Reply</dt><dd id="detailReply"></dd>
       </dl>
-      <div class="card" id="emailDraftSection">
-        <h3 data-i18n="emailDraftTitle">Prepare customer email</h3>
-        <p class="sub" data-i18n="emailDraftNotice">Save a draft for review. Nothing will be sent.</p>
-        <label for="emailDraftTo" data-i18n="emailRecipient">Recipient</label>
-        <input id="emailDraftTo" type="email" readonly>
-        <label for="emailDraftSubject" data-i18n="emailSubject">Subject</label>
-        <input id="emailDraftSubject" type="text" maxlength="200">
-        <label for="emailDraftText" data-i18n="emailContent">Email content</label>
-        <textarea id="emailDraftText" rows="6" maxlength="20000"></textarea>
-        <button id="saveEmailDraft" type="button" data-i18n="saveEmailDraft">Save draft</button>
-        <button id="replaceEmailDraft" type="button" class="secondary hidden" data-i18n="replaceEmailDraft">Replace draft</button>
-        <button id="approveAndSendEmail" type="button" class="secondary hidden" disabled data-i18n="approveAndSendEmail">Approve and send</button>
-        <p id="emailDraftMessage" class="message" aria-live="polite"></p>
+      <div class="card email-draft-card" id="emailDraftSection">
+        <div class="email-draft-heading">
+          <div class="email-draft-icon" aria-hidden="true">✉</div>
+          <div>
+            <h3 data-i18n="emailDraftTitle">Prepare customer email</h3>
+            <p class="sub" data-i18n="emailDraftNotice">Save a draft for review. Nothing will be sent.</p>
+          </div>
+        </div>
+        <div class="email-draft-fields">
+          <div class="email-field email-field-wide">
+            <label for="emailDraftTo" data-i18n="emailRecipient">Recipient</label>
+            <input id="emailDraftTo" type="email" readonly>
+          </div>
+          <div class="email-field email-field-wide">
+            <label for="emailDraftSubject" data-i18n="emailSubject">Subject</label>
+            <input id="emailDraftSubject" type="text" maxlength="200">
+          </div>
+          <div class="email-field email-field-wide">
+            <label for="emailDraftText" data-i18n="emailContent">Email content</label>
+            <textarea id="emailDraftText" rows="6" maxlength="20000"></textarea>
+          </div>
+        </div>
+        <div class="email-draft-actions">
+          <button id="saveEmailDraft" type="button" class="secondary" data-i18n="saveEmailDraft">Save draft</button>
+          <button id="replaceEmailDraft" type="button" class="secondary hidden" data-i18n="replaceEmailDraft">Replace draft</button>
+          <button id="approveAndSendEmail" type="button" class="email-primary-button hidden" disabled data-i18n="approveAndSendEmail">Approve and send</button>
+        </div>
+        <p id="emailDraftMessage" class="message email-draft-status" aria-live="polite"></p>
       </div>
     </section>
   </div>
@@ -1743,9 +1794,8 @@ async function approveAndSendEmail() {
     $('emailDraftMessage').textContent = tr('emailDraftMissingData', 'A valid customer email and a reply are required.');
     return;
   }
-  const confirmation = tr('confirmSendEmail', 'Send this email to the following customer?')
-    + '\n\n' + recipient + '\n' + subject + '\n\n' + text;
-  if (!window.confirm(confirmation)) return;
+  const confirmed = await showEmailSendConfirmation({ recipient, subject, text });
+  if (!confirmed) return;
 
   emailDraftSendInProgress = true;
   button.disabled = true;
@@ -2766,6 +2816,57 @@ window.testAutonomiqAI = async (requestId) => {
   alert(tr('aiConnectionSuccess', 'AUTONOMIQ AI connection successful.'));
 };
 if (!window.location.hash.includes('type=recovery')) loadDashboard();
+
+
+Object.assign(extendedInterfaceTranslations.en, { emailConfirmTitle: "Review before sending", emailConfirmDescription: "Check the recipient and message. This action will send one email.", emailConfirmWarning: "Once sent, the email cannot be recalled from here.", cancelAction: "Cancel", confirmSendAction: "Send email" });
+Object.assign(extendedInterfaceTranslations.es, { emailConfirmTitle: "Revisa el correo antes de enviarlo", emailConfirmDescription: "Comprueba el destinatario y el mensaje. Esta acción enviará un único correo.", emailConfirmWarning: "Una vez enviado, no podrás retirar el correo desde aquí.", cancelAction: "Cancelar", confirmSendAction: "Enviar correo" });
+Object.assign(extendedInterfaceTranslations.fr, { emailConfirmTitle: "Vérifier avant l’envoi", emailConfirmDescription: "Vérifiez le destinataire et le message. Cette action enverra un seul e-mail.", emailConfirmWarning: "Une fois envoyé, l’e-mail ne peut pas être retiré depuis cette fenêtre.", cancelAction: "Annuler", confirmSendAction: "Envoyer l’e-mail" });
+Object.assign(extendedInterfaceTranslations.it, { emailConfirmTitle: "Controlla prima dell’invio", emailConfirmDescription: "Verifica il destinatario e il messaggio. Questa azione invierà una sola e-mail.", emailConfirmWarning: "Dopo l’invio, non potrai ritirare l’e-mail da questa finestra.", cancelAction: "Annulla", confirmSendAction: "Invia e-mail" });
+Object.assign(extendedInterfaceTranslations.de, { emailConfirmTitle: "Vor dem Senden prüfen", emailConfirmDescription: "Überprüfen Sie Empfänger und Nachricht. Mit dieser Aktion wird eine E-Mail gesendet.", emailConfirmWarning: "Nach dem Versand kann die E-Mail hier nicht zurückgerufen werden.", cancelAction: "Abbrechen", confirmSendAction: "E-Mail senden" });
+
+function showEmailSendConfirmation({ recipient, subject, text }) {
+  applyInterfaceLanguage(currentInterfaceLanguage);
+  const dialog = $('emailSendConfirmation');
+  if (!dialog || typeof dialog.showModal !== 'function') return Promise.resolve(false);
+  $('emailConfirmationRecipient').textContent = recipient;
+  $('emailConfirmationSubject').textContent = subject;
+  $('emailConfirmationBody').textContent = text;
+  return new Promise(resolve => {
+    const finish = value => {
+      dialog.removeEventListener('close', onClose);
+      resolve(value);
+    };
+    const onClose = () => finish(dialog.returnValue === 'send');
+    dialog.addEventListener('close', onClose, { once: true });
+    $('cancelEmailConfirmation').onclick = () => dialog.close('cancel');
+    $('confirmEmailSend').onclick = () => dialog.close('send');
+    dialog.showModal();
+  });
+}
+
 </script>
+
+<dialog id="emailSendConfirmation" aria-labelledby="emailConfirmationTitle" aria-describedby="emailConfirmationDescription">
+  <div class="email-confirmation-content">
+    <div class="email-confirmation-heading">
+      <div class="email-confirmation-mark" aria-hidden="true">✉</div>
+      <div>
+        <h2 id="emailConfirmationTitle" data-i18n="emailConfirmTitle">Review before sending</h2>
+        <p id="emailConfirmationDescription" data-i18n="emailConfirmDescription">Check the recipient and message. This action will send one email.</p>
+      </div>
+    </div>
+    <div class="email-confirmation-summary">
+      <div><span class="email-confirmation-label" data-i18n="emailRecipient">Recipient</span><strong id="emailConfirmationRecipient" class="email-confirmation-value"></strong></div>
+      <div><span class="email-confirmation-label" data-i18n="emailSubject">Subject</span><strong id="emailConfirmationSubject" class="email-confirmation-value"></strong></div>
+      <div><span class="email-confirmation-label" data-i18n="emailContent">Email content</span><span id="emailConfirmationBody" class="email-confirmation-value"></span></div>
+    </div>
+    <p class="email-confirmation-warning" data-i18n="emailConfirmWarning">Once sent, the email cannot be recalled from here.</p>
+    <div class="email-confirmation-actions">
+      <button id="cancelEmailConfirmation" type="button" class="secondary" data-i18n="cancelAction">Cancel</button>
+      <button id="confirmEmailSend" type="button" class="email-confirm-send" data-i18n="confirmSendAction">Send email</button>
+    </div>
+  </div>
+</dialog>
+
 </body>
 </html>
