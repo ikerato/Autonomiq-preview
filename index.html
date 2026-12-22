@@ -549,6 +549,7 @@ table {
         <textarea id="emailDraftText" rows="6" maxlength="20000"></textarea>
         <button id="saveEmailDraft" type="button" data-i18n="saveEmailDraft">Save draft</button>
         <button id="replaceEmailDraft" type="button" class="secondary hidden" data-i18n="replaceEmailDraft">Replace draft</button>
+        <button id="approveAndSendEmail" type="button" class="secondary hidden" disabled data-i18n="approveAndSendEmail">Approve and send</button>
         <p id="emailDraftMessage" class="message" aria-live="polite"></p>
       </div>
     </section>
@@ -896,6 +897,11 @@ Object.assign(extendedInterfaceTranslations.es, { emailDraftCheckFailed: "No se 
 Object.assign(extendedInterfaceTranslations.fr, { emailDraftCheckFailed: "Impossible de vérifier l’état du brouillon. Rouvrez la demande avant de réessayer." });
 Object.assign(extendedInterfaceTranslations.it, { emailDraftCheckFailed: "Impossibile verificare lo stato della bozza. Riapri la richiesta prima di riprovare." });
 Object.assign(extendedInterfaceTranslations.de, { emailDraftCheckFailed: "Der Entwurfsstatus konnte nicht überprüft werden. Öffne die Anfrage erneut, bevor du es erneut versuchst." });
+Object.assign(extendedInterfaceTranslations.en, { approveAndSendEmail: "Approve and send", confirmSendEmail: "Send this email to the following customer?", emailSending: "Sending email...", emailSent: "Email sent successfully.", emailSendUnconfirmed: "Delivery could not be confirmed. Do not retry until the draft status has been checked." });
+Object.assign(extendedInterfaceTranslations.es, { approveAndSendEmail: "Aprobar y enviar", confirmSendEmail: "¿Enviar este correo al siguiente cliente?", emailSending: "Enviando correo...", emailSent: "Correo enviado correctamente.", emailSendUnconfirmed: "No se ha podido confirmar la entrega. No lo reintentes hasta comprobar el estado del borrador." });
+Object.assign(extendedInterfaceTranslations.fr, { approveAndSendEmail: "Approuver et envoyer", confirmSendEmail: "Envoyer cet e-mail au client suivant ?", emailSending: "Envoi de l’e-mail...", emailSent: "E-mail envoyé.", emailSendUnconfirmed: "La livraison n’a pas pu être confirmée. Ne réessayez pas avant d’avoir vérifié l’état du brouillon." });
+Object.assign(extendedInterfaceTranslations.it, { approveAndSendEmail: "Approva e invia", confirmSendEmail: "Inviare questa e-mail al seguente cliente?", emailSending: "Invio dell’e-mail...", emailSent: "E-mail inviata correttamente.", emailSendUnconfirmed: "Non è stato possibile confermare la consegna. Non riprovare prima di aver verificato lo stato della bozza." });
+Object.assign(extendedInterfaceTranslations.de, { approveAndSendEmail: "Genehmigen und senden", confirmSendEmail: "Diese E-Mail an den folgenden Kunden senden?", emailSending: "E-Mail wird gesendet...", emailSent: "E-Mail erfolgreich gesendet.", emailSendUnconfirmed: "Der Versand konnte nicht bestätigt werden. Versuchen Sie es erst erneut, nachdem der Entwurfsstatus überprüft wurde." });
 Object.assign(extendedInterfaceTranslations.en, { emailDraftTitle: "Prepare customer email", emailDraftNotice: "Save a draft for review. Nothing will be sent.", emailRecipient: "Recipient", emailSubject: "Subject", emailContent: "Email content", saveEmailDraft: "Save draft", emailDraftSaved: "Draft saved for review.", emailDraftExists: "An existing draft is loaded in the fields above.", emailDraftMissingData: "A valid customer email and a reply are required.", emailDraftFailed: "Could not save the draft. Please try again.", emailDraftLoading: "Checking existing drafts..." });
 Object.assign(extendedInterfaceTranslations.es, { emailDraftTitle: "Preparar correo para el cliente", emailDraftNotice: "Guarda un borrador para revisarlo. No se enviará nada.", emailRecipient: "Destinatario", emailSubject: "Asunto", emailContent: "Contenido del correo", saveEmailDraft: "Guardar borrador", emailDraftSaved: "Borrador guardado para revisión.", emailDraftExists: "Ya hay un borrador cargado en los campos anteriores.", emailDraftMissingData: "Se necesita un correo válido del cliente y una respuesta.", emailDraftFailed: "No se pudo guardar el borrador. Inténtalo de nuevo.", emailDraftLoading: "Comprobando borradores existentes..." });
 Object.assign(extendedInterfaceTranslations.fr, { emailDraftTitle: "Préparer un e-mail client", emailDraftNotice: "Enregistrez un brouillon pour le vérifier. Rien ne sera envoyé.", emailRecipient: "Destinataire", emailSubject: "Objet", emailContent: "Contenu de l’e-mail", saveEmailDraft: "Enregistrer le brouillon", emailDraftSaved: "Brouillon enregistré pour vérification.", emailDraftExists: "Un brouillon existant est chargé dans les champs ci-dessus.", emailDraftMissingData: "Une adresse e-mail valide et une réponse sont requises.", emailDraftFailed: "Impossible d’enregistrer le brouillon. Réessayez.", emailDraftLoading: "Vérification des brouillons existants..." });
@@ -1574,9 +1580,15 @@ $('notAnalyzed').textContent =
 }
 
 let activeEmailDraftRequestId = null;
+let activeEmailDraftId = null;
 let emailDraftSaveInProgress = false;
+let emailDraftSendInProgress = false;
 
 async function openRequestDetails(requestId) {
+  activeEmailDraftRequestId = requestId;
+  activeEmailDraftId = null;
+  $('approveAndSendEmail').classList.add('hidden');
+  $('approveAndSendEmail').disabled = true;
   const panel = $('requestDetailPanel');
   const output = {
     description: $('detailDescription'),
@@ -1644,6 +1656,9 @@ async function openRequestDetails(requestId) {
     .maybeSingle();
   if (activeEmailDraftRequestId === request.id) {
     if (!draftLookupError && existingDraft) {
+      activeEmailDraftId = existingDraft.id || null;
+      $('approveAndSendEmail').classList.toggle('hidden', !activeEmailDraftId);
+      $('approveAndSendEmail').disabled = !activeEmailDraftId;
       $('emailDraftSubject').value = existingDraft.subject || $('emailDraftSubject').value;
       $('emailDraftText').value = existingDraft.text_body || $('emailDraftText').value;
       $('saveEmailDraft').disabled = true;
@@ -1657,6 +1672,9 @@ async function openRequestDetails(requestId) {
         $('replaceEmailDraft').disabled = true;
         $('emailDraftMessage').textContent = tr('emailDraftCheckFailed', 'Could not verify whether a draft already exists. Reopen this request to try again.');
       } else {
+        activeEmailDraftId = null;
+        $('approveAndSendEmail').classList.add('hidden');
+        $('approveAndSendEmail').disabled = true;
         $('replaceEmailDraft').classList.add('hidden');
         $('replaceEmailDraft').disabled = true;
         $('emailDraftMessage').textContent = '';
@@ -1692,6 +1710,9 @@ async function submitEmailDraft(replaceExisting = false) {
       await openRequestDetails(activeEmailDraftRequestId);
       $('emailDraftMessage').textContent = tr('emailDraftExists', 'An existing draft is loaded in the fields above.');
     } else {
+      activeEmailDraftId = data.draft.id || null;
+      $('approveAndSendEmail').classList.toggle('hidden', !activeEmailDraftId);
+      $('approveAndSendEmail').disabled = !activeEmailDraftId;
       $('emailDraftMessage').textContent = replaceExisting
         ? tr('emailDraftReplaced', 'Draft replaced and saved for review.')
         : tr('emailDraftSaved', 'Draft saved for review.');
@@ -1711,6 +1732,45 @@ async function submitEmailDraft(replaceExisting = false) {
 
 $('saveEmailDraft')?.addEventListener('click', () => submitEmailDraft(false));
 $('replaceEmailDraft')?.addEventListener('click', () => submitEmailDraft(true));
+
+async function approveAndSendEmail() {
+  const button = $('approveAndSendEmail');
+  if (!activeEmailDraftId || emailDraftSendInProgress || button.disabled) return;
+  const recipient = $('emailDraftTo').value.trim();
+  const subject = $('emailDraftSubject').value.trim();
+  const text = $('emailDraftText').value.trim();
+  if (!recipient.includes('@') || !subject || !text) {
+    $('emailDraftMessage').textContent = tr('emailDraftMissingData', 'A valid customer email and a reply are required.');
+    return;
+  }
+  const confirmation = tr('confirmSendEmail', 'Send this email to the following customer?')
+    + '\n\n' + recipient + '\n' + subject + '\n\n' + text;
+  if (!window.confirm(confirmation)) return;
+
+  emailDraftSendInProgress = true;
+  button.disabled = true;
+  $('emailDraftMessage').textContent = tr('emailSending', 'Sending email...');
+  try {
+    const { data, error } = await supabase.functions.invoke('autonomiq-email', {
+      body: { action: 'approve_and_send', email_id: activeEmailDraftId }
+    });
+    if (error || !data?.success || data.status !== 'sent') {
+      throw error || new Error('Email delivery was not confirmed');
+    }
+    $('emailDraftMessage').textContent = tr('emailSent', 'Email sent successfully.');
+    button.classList.add('hidden');
+    button.disabled = true;
+  } catch (error) {
+    console.error('Email send result was not confirmed:', error);
+    $('emailDraftMessage').textContent = tr('emailSendUnconfirmed', 'Delivery could not be confirmed. Do not retry until the draft status has been checked.');
+    // Fail closed: the provider may have accepted the email even if the response was lost.
+    button.disabled = true;
+  } finally {
+    emailDraftSendInProgress = false;
+  }
+}
+
+$('approveAndSendEmail')?.addEventListener('click', approveAndSendEmail);
 
 $('closeRequestDetail')?.addEventListener('click', () => {
   $('requestDetailPanel').classList.add('hidden');
