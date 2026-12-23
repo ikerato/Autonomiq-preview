@@ -172,6 +172,26 @@ footer{text-align:center;padding:35px;color:#64748b;font-size:12px}
   }
 }
 
+
+/* Keep analytics labels and chart tracks inside narrow mobile cards. */
+.chart-row {
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 35px;
+}
+.chart-label,
+.chart-track,
+.chart-value {
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .chart-row {
+    grid-template-columns: minmax(0, 100px) minmax(0, 1fr) 25px;
+    gap: 8px;
+  }
+  .chart-label {
+    overflow-wrap: anywhere;
+  }
+}
+
 /* AUTONOMIQ responsive improvements */
 
 .app-layout,
