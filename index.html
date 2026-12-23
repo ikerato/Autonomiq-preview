@@ -411,6 +411,10 @@ footer{color:#8b97a9}
  form button,form textarea{grid-column:1}
  #authSection,#passwordRecoverySection,#companySection{padding:20px}
 }
+@media(max-width:600px){
+ #notificationList{display:grid;gap:8px;margin-top:12px}
+ #notificationList p{margin:0;padding:10px 12px;border:1px solid var(--aq-line);border-radius:10px;background:#fff;color:var(--aq-ink);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
@@ -1632,7 +1636,7 @@ async function loadNotifications() {
 
   notifications.forEach(notification => {
     const item = document.createElement('p');
-    item.textContent = '• ' + notification.text;
+    item.textContent = notification.text;
     list.appendChild(item);
   });
 }
