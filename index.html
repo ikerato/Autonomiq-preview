@@ -2181,6 +2181,77 @@ $('closeRequestDetail')?.addEventListener('click', () => {
   $('requestDetailPanel').classList.add('hidden');
 });
 
+
+/* Translate known Analytics categories for display without changing stored values. */
+Object.assign(extendedInterfaceTranslations.en, {
+  analyticsGasLeak: "Gas leak",
+  analyticsAirConditioningRepair: "Air conditioning repair",
+  analyticsHeatingRepair: "Heating repair",
+  analyticsElectricalInstallation: "Electrical installation",
+  analyticsPlumbingRepair: "Plumbing repair",
+  analyticsSystemTest: "System test"
+});
+Object.assign(extendedInterfaceTranslations.es, {
+  analyticsGasLeak: "Fuga de gas",
+  analyticsAirConditioningRepair: "Reparación de aire acondicionado",
+  analyticsHeatingRepair: "Reparación de calefacción",
+  analyticsElectricalInstallation: "Instalación eléctrica",
+  analyticsPlumbingRepair: "Reparación de fontanería",
+  analyticsSystemTest: "Prueba del sistema"
+});
+Object.assign(extendedInterfaceTranslations.fr, {
+  analyticsGasLeak: "Fuite de gaz",
+  analyticsAirConditioningRepair: "Réparation de climatisation",
+  analyticsHeatingRepair: "Réparation du chauffage",
+  analyticsElectricalInstallation: "Installation électrique",
+  analyticsPlumbingRepair: "Réparation de plomberie",
+  analyticsSystemTest: "Test du système"
+});
+Object.assign(extendedInterfaceTranslations.it, {
+  analyticsGasLeak: "Perdita di gas",
+  analyticsAirConditioningRepair: "Riparazione dell'aria condizionata",
+  analyticsHeatingRepair: "Riparazione del riscaldamento",
+  analyticsElectricalInstallation: "Installazione elettrica",
+  analyticsPlumbingRepair: "Riparazione idraulica",
+  analyticsSystemTest: "Test del sistema"
+});
+Object.assign(extendedInterfaceTranslations.de, {
+  analyticsGasLeak: "Gasleck",
+  analyticsAirConditioningRepair: "Reparatur der Klimaanlage",
+  analyticsHeatingRepair: "Heizungsreparatur",
+  analyticsElectricalInstallation: "Elektroinstallation",
+  analyticsPlumbingRepair: "Sanitärreparatur",
+  analyticsSystemTest: "Systemtest"
+});
+
+function translateAnalyticsPriority(value) {
+  const normalized = String(value || '').trim().toLowerCase();
+  return ['high', 'medium', 'low'].includes(normalized) ? tr(normalized, value) : value;
+}
+
+function translateAnalyticsService(value) {
+  const original = String(value || '').trim();
+  const normalized = original.toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+  const knownServices = {
+    'cleaning': 'serviceCleaning',
+    'home renovation': 'serviceHomeRenovation',
+    'maintenance': 'serviceMaintenance',
+    'plumbing': 'servicePlumbing',
+    'electrical': 'serviceElectrical',
+    'electrical work': 'serviceElectrical',
+    'air conditioning': 'serviceAirConditioning',
+    'other': 'serviceOther',
+    'gas leak': 'analyticsGasLeak',
+    'air conditioning repair': 'analyticsAirConditioningRepair',
+    'heating repair': 'analyticsHeatingRepair',
+    'electrical installation': 'analyticsElectricalInstallation',
+    'plumbing repair': 'analyticsPlumbingRepair',
+    'system test': 'analyticsSystemTest'
+  };
+  const key = knownServices[normalized];
+  return key ? tr(key, original) : original;
+}
+
 async function loadAnalytics() {
   const { data, error } = await supabase
     .from('service_requests')
@@ -2207,8 +2278,8 @@ async function loadAnalytics() {
   const services = {};
 
   requests.forEach(item => {
-    const priority = item.ai_priority || tr('notAnalyzedValue', 'Not analyzed');
-    const service = item.ai_category || item.service_type || 'Other';
+    const priority = item.ai_priority ? translateAnalyticsPriority(item.ai_priority) : tr('notAnalyzedValue', 'Not analyzed');
+    const service = translateAnalyticsService(item.ai_category || item.service_type || tr('other', 'Other'));
 
     priorities[priority] = (priorities[priority] || 0) + 1;
     services[service] = (services[service] || 0) + 1;
