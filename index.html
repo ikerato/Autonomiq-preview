@@ -581,6 +581,35 @@ footer{color:#8b97a9}
  #customersView tbody td:nth-child(4) button{flex:1 1 calc(50% - 8px);min-width:0;margin:0!important;padding:11px 10px;white-space:normal;line-height:1.25;font-size:13px}
 }
 
+
+/* Requests filters: give every mobile selector the full card width so long
+   localized option labels remain readable instead of being clipped. */
+.request-filters{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.request-filters select{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  white-space:normal;
+}
+@media(max-width:760px){
+  .request-filters{
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+  .request-filters select{
+    min-height:48px;
+    padding:12px 14px;
+    font-size:14px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -765,7 +794,7 @@ footer{color:#8b97a9}
     style="width:100%; margin-bottom:12px;"
   >
 
-  <div class="stats">
+  <div class="request-filters">
     <select id="requestStatusFilter">
       <option value="" data-i18n="allStatuses">All statuses</option>
       <option value="pending" data-i18n="pending">Pending</option>
