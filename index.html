@@ -416,12 +416,14 @@ footer{color:#8b97a9}
 }
 
 
-/* Requests table: preserve readable status controls and prevent column clipping. */
-#requestsView > .card > div[style*="overflow-x:auto"]{
+/* Requests table: readable desktop layout with a dedicated mobile card layout. */
+#requestsTableContainer{
+  width:100%;
   max-width:100%;
+  min-width:0;
   overflow-x:auto;
   overscroll-behavior-x:contain;
-  border-radius:11px;
+  border-radius:12px;
 }
 #requestsView table{
   width:100%;
@@ -448,6 +450,83 @@ footer{color:#8b97a9}
   white-space:normal;
   overflow-wrap:anywhere;
   line-height:1.55;
+}
+@media(max-width:760px){
+  #requestsTableContainer{overflow:visible}
+  #requestsView table{
+    display:block;
+    width:100%;
+    min-width:0;
+    table-layout:auto;
+    border-collapse:separate;
+    border-spacing:0;
+  }
+  #requestsView thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+  #requestsView tbody{display:grid;gap:14px}
+  #requestsView tbody tr{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    min-width:0;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:16px;
+    box-shadow:0 5px 18px rgba(15,23,42,.045);
+  }
+  #requestsView tbody td{
+    display:grid;
+    grid-template-columns:minmax(96px,30%) minmax(0,1fr);
+    align-items:start;
+    gap:12px;
+    width:auto!important;
+    min-width:0;
+    padding:13px 15px;
+    border-bottom:1px solid #edf1f7;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
+    line-height:1.5;
+  }
+  #requestsView tbody td::before{
+    content:attr(data-label);
+    color:#718096;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.075em;
+    line-height:1.4;
+    text-transform:uppercase;
+  }
+  #requestsView tbody td:last-child{border-bottom:0}
+  #requestsView td:nth-child(3) select{
+    width:100%;
+    min-width:0;
+    font-size:14px;
+  }
+  #requestsView tbody td:nth-child(7){
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+  }
+  #requestsView tbody td:nth-child(7)::before{flex:0 0 100%}
+  #requestsView tbody td:nth-child(7) button{
+    flex:1 1 calc(50% - 8px);
+    min-width:0;
+    margin:0;
+    padding:11px 10px;
+    white-space:normal;
+    line-height:1.25;
+    font-size:13px;
+  }
 }
 
 </style>
@@ -661,7 +740,7 @@ footer{color:#8b97a9}
     </select>
   </div>
 </div>
-    <div style="overflow-x:auto">
+    <div id="requestsTableContainer" class="requests-table-container">
       <table>
         <thead>
           <tr>
@@ -1686,6 +1765,14 @@ $('notAnalyzed').textContent =
     const summary = document.createElement('td');
     const reply = document.createElement('td');
     const action = document.createElement('td');
+
+    name.dataset.label = tr('customer', 'Customer');
+    service.dataset.label = tr('service', 'Service');
+    status.dataset.label = tr('status', 'Status');
+    priority.dataset.label = tr('priority', 'Priority');
+    summary.dataset.label = tr('aiSummary', 'AI Summary');
+    reply.dataset.label = tr('suggestedReply', 'Suggested Reply');
+    action.dataset.label = tr('action', 'Action');
 
     name.textContent = lead.customers?.name || tr('customerFallback', 'Customer');
     service.textContent = lead.ai_category || lead.service_type || '—';
