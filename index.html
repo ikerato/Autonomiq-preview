@@ -968,15 +968,13 @@ footer{color:#8b97a9}
     </div>
 
     <div class="card">
-      <h3 data-i18n="requestsByPriority">Requests by priority</h3>
-      <p id="analyticsPriority" class="sub"><span data-i18n="loadingAnalytics">Loading analytics...</span></p>
-      <div id="priorityChart" class="analytics-chart"></div>
+      <h3 id="priorityChartTitle" data-i18n="requestsByPriority">Requests by priority</h3>
+      <div id="priorityChart" class="analytics-chart" role="list" aria-labelledby="priorityChartTitle"></div>
     </div>
 
     <div class="card">
-      <h3 data-i18n="requestsByService">Requests by service</h3>
-      <p id="analyticsServices" class="sub" data-i18n="loadingAnalytics">Loading analytics...</p>
-      <div id="servicesChart" class="analytics-chart"></div>
+      <h3 id="servicesChartTitle" data-i18n="requestsByService">Requests by service</h3>
+      <div id="servicesChart" class="analytics-chart" role="list" aria-labelledby="servicesChartTitle"></div>
     </div>
   </div>
 </section>
@@ -2259,8 +2257,9 @@ async function loadAnalytics() {
     .eq('company_id', currentCompany.id);
 
   if (error) {
-    $('analyticsPriority').textContent = tr('couldNotLoadAnalytics', 'Could not load analytics.');
-    $('analyticsServices').textContent = tr('couldNotLoadAnalytics', 'Could not load analytics.');
+    const errorMessage = tr('couldNotLoadAnalytics', 'Could not load analytics.');
+    $('priorityChart').textContent = errorMessage;
+    $('servicesChart').textContent = errorMessage;
     return;
   }
 
@@ -2285,26 +2284,25 @@ async function loadAnalytics() {
     services[service] = (services[service] || 0) + 1;
   });
 
-    $('analyticsPriority').textContent =
-    Object.entries(priorities)
-      .map(([name, count]) => `${name}: ${count}`)
-      .join(' | ') || tr('noData', 'No data');
-
-  $('analyticsServices').textContent =
-    Object.entries(services)
-      .map(([name, count]) => `${name}: ${count}`)
-      .join(' | ') || tr('noData', 'No data');
-
   function createChart(elementId, data) {
     const chart = $(elementId);
     chart.replaceChildren();
 
     const entries = Object.entries(data);
+    if (!entries.length) {
+      const empty = document.createElement('p');
+      empty.className = 'chart-empty sub';
+      empty.textContent = tr('noData', 'No data');
+      chart.appendChild(empty);
+      return;
+    }
+
     const max = Math.max(...entries.map(([, count]) => count), 1);
 
     entries.forEach(([name, count]) => {
       const row = document.createElement('div');
       row.className = 'chart-row';
+      row.setAttribute('role', 'listitem');
 
       const label = document.createElement('span');
       label.className = 'chart-label';
